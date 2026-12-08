@@ -1,13 +1,7 @@
-/* =====================================================================
-   TembakauGacor - halaman beranda (dashboard)
-   Urutan: warna dan gaya umum -> navbar -> hero -> isi bagian -> animasi
-   ===================================================================== */
-
-/* ---------- Warna yang dipakai berulang ---------- */
 :root {
   --hijau: #2f6b3a;
-  --hijau-muda: #a8e07a;   /* warna kata "Tembakau" */
-  --emas: #ffbe3d;         /* warna kata "Gacor" */
+  --hijau-muda: #a8e07a;
+  --emas: #ffbe3d;
   --gelap: #14251a;
   --krem: #fbf7ec;
   --teks: #23332a;
@@ -18,7 +12,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 70px;   /* agar judul bagian tidak tertutup navbar */
+  scroll-padding-top: 70px;
 }
 body {
   margin: 0;
@@ -26,7 +20,7 @@ body {
   color: var(--teks);
   background: var(--krem);
   line-height: 1.6;
-  overflow-x: hidden;         /* tidak ada gulir ke samping */
+  overflow-x: hidden;
 }
 a {
   color: inherit;
@@ -34,7 +28,6 @@ a {
 .kata1 { color: var(--hijau-muda); }
 .kata2 { color: var(--emas); }
 
-/* ---------- Navbar ---------- */
 .navbar {
   position: fixed;
   top: 0;
@@ -47,7 +40,6 @@ a {
   padding: 14px 5vw;
   transition: background .3s, padding .3s, box-shadow .3s;
 }
-/* Setelah halaman digulir, navbar diberi latar gelap (kelas diatur beranda.js) */
 .navbar.padat {
   background: rgba(20, 37, 26, .92);
   backdrop-filter: blur(6px);
@@ -89,7 +81,6 @@ a {
 .menu .menu-simulasi:hover {
   background: #ffd36e;
 }
-/* Tombol tiga garis untuk HP (disembunyikan di laptop) */
 .tombol-menu {
   display: none;
   background: none;
@@ -107,7 +98,6 @@ a {
   transition: transform .3s, opacity .3s;
 }
 
-/* ---------- Hero (layar pertama) ---------- */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -121,12 +111,11 @@ a {
 }
 .hero-latar {
   position: absolute;
-  inset: -40px 0;          /* sedikit lebih tinggi untuk efek parallax */
+  inset: -40px 0;
   background-size: cover;
   background-position: center 40%;
   animation: perbesar-latar 2.6s ease-out both;
 }
-/* Lapisan gelap agar tulisan terbaca di atas gambar */
 .hero::after {
   content: "";
   position: absolute;
@@ -155,7 +144,6 @@ a {
   text-shadow: 0 4px 24px #0009;
   overflow-wrap: anywhere;
 }
-/* Setiap huruf muncul bergantian (urutan dari --i) */
 .huruf {
   display: inline-block;
   animation: huruf-muncul .7s cubic-bezier(.2, .8, .3, 1.2) both;
@@ -198,7 +186,6 @@ a {
 .tombol-garis:hover {
   background: #ffffff22;
 }
-/* Tanda gulir di bawah hero */
 .gulir {
   position: absolute;
   bottom: 26px;
@@ -223,7 +210,6 @@ a {
   animation: gulir-turun 1.6s infinite;
 }
 
-/* ---------- Bagian isi ---------- */
 .bagian {
   padding: 90px 0;
 }
@@ -269,7 +255,6 @@ h2 {
   margin-top: 20px;
 }
 
-/* Kartu pengertian */
 .kartu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -298,7 +283,6 @@ h2 {
   font-size: 2rem;
 }
 
-/* Angka ringkas */
 .angka-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -322,7 +306,6 @@ h2 {
   font-size: .85rem;
 }
 
-/* Linimasa fase */
 .linimasa {
   list-style: none;
   margin: 0;
@@ -360,7 +343,6 @@ h2 {
   font-size: .9rem;
 }
 
-/* Tiga langkah model */
 .langkah-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -396,13 +378,12 @@ h2 {
   font-size: .93rem;
 }
 
-/* Tabel */
 .judul-tabel {
   margin: 36px 0 10px;
   font-size: 1.1rem;
 }
 .tabel-wrap {
-  overflow-x: auto;          /* tabel lebar bisa digeser di dalam kotaknya sendiri */
+  overflow-x: auto;
   border-radius: 14px;
   box-shadow: 0 6px 20px #0000000f;
 }
@@ -431,7 +412,6 @@ tbody tr:hover {
 .tabel-stres td {
   white-space: nowrap;
 }
-/* Batang persentase stres; lebarnya dari --nilai (0 sampai 1) */
 .bar {
   display: inline-block;
   width: 70px;
@@ -462,7 +442,6 @@ tbody tr:hover {
 .label-sedang { background: #fdecc6; color: #8a5a00; }
 .label-rendah { background: #f9d6d0; color: #9b2c1d; }
 
-/* Kotak teknik grafika */
 .teknik-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -489,7 +468,6 @@ tbody tr:hover {
   font-size: .9rem;
 }
 
-/* Daftar pustaka */
 .pustaka {
   margin: 0;
   padding-left: 22px;
@@ -504,7 +482,6 @@ tbody tr:hover {
   font-weight: 600;
 }
 
-/* Ajakan simulasi */
 .ajakan {
   padding: 100px 0;
   text-align: center;
@@ -534,16 +511,12 @@ footer p {
   margin: 0;
 }
 
-/* Fokus keyboard */
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--emas);
   outline-offset: 3px;
 }
 
-/* =====================================================================
-   Animasi
-   ===================================================================== */
 @keyframes perbesar-latar {
   from { transform: scale(1.18); filter: brightness(.4); }
   to   { transform: scale(1);    filter: brightness(1); }
@@ -566,8 +539,6 @@ button:focus-visible {
   50%      { box-shadow: 0 6px 20px #ffbe3d66, 0 0 0 16px #ffbe3d00; }
 }
 
-/* Animasi saat digulir: elemen .muncul tersembunyi dulu, lalu
-   beranda.js menambahkan kelas .tampil ketika elemen masuk layar. */
 .js .muncul {
   opacity: 0;
   transform: translateY(40px);
@@ -581,7 +552,6 @@ button:focus-visible {
   opacity: 1;
   transform: none;
 }
-/* Baris tabel muncul satu per satu setelah tabelnya terlihat */
 .js .tabel-wrap .baris {
   opacity: 0;
   transform: translateX(-20px);
@@ -596,9 +566,6 @@ button:focus-visible {
   width: 0;
 }
 
-/* =====================================================================
-   HP dan tablet
-   ===================================================================== */
 @media (max-width: 860px) {
   .navbar {
     background: rgba(20, 37, 26, .92);
@@ -607,7 +574,6 @@ button:focus-visible {
   .tombol-menu {
     display: block;
   }
-  /* Menu berubah menjadi daftar turun di bawah navbar */
   .menu {
     position: absolute;
     top: 100%;
@@ -637,11 +603,10 @@ button:focus-visible {
   }
   .js .muncul[data-anim="kiri"],
   .js .muncul[data-anim="kanan"] {
-    transform: translateY(40px);   /* geser samping diganti naik agar tidak melebar */
+    transform: translateY(40px);
   }
 }
 
-/* Pengguna yang mematikan animasi di pengaturan sistem: semua langsung tampil */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

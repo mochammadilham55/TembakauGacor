@@ -6,12 +6,10 @@
 <title>TembakauGacor - Beranda</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="{{ url_for('static', filename='beranda.css') }}">
-<!-- Tanda bahwa JavaScript aktif. Tanpa JavaScript, semua isi langsung terlihat tanpa animasi. -->
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-<!-- ===================== NAVBAR ===================== -->
 <nav class="navbar" id="navbar">
   <a class="merek" href="#beranda"><span class="kata1">Tembakau</span><span class="kata2">Gacor</span></a>
   <button class="tombol-menu" id="tombolMenu" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
@@ -28,12 +26,10 @@
   </ul>
 </nav>
 
-<!-- ===================== 1. HERO (layar pertama) ===================== -->
 <header class="hero" id="beranda">
   <div class="hero-latar" id="heroLatar" style="background-image:url('{{ url_for('static', filename='img/beranda.jpg') }}')"></div>
   <div class="hero-isi">
     <p class="hero-label">Simulasi Grafika Komputer &middot; Kabupaten Jember</p>
-    <!-- Setiap huruf dibungkus <span> agar bisa muncul satu per satu -->
     <h1 class="judul" aria-label="TembakauGacor">
       <span class="kata1" aria-hidden="true">{% for h in "Tembakau" %}<span class="huruf" style="--i:{{ loop.index0 }}">{{ h }}</span>{% endfor %}</span><span class="kata2" aria-hidden="true">{% for h in "Gacor" %}<span class="huruf" style="--i:{{ loop.index0 + 8 }}">{{ h }}</span>{% endfor %}</span>
     </h1>
@@ -51,7 +47,6 @@
 
 <main>
 
-<!-- ===================== 2. MENGENAL TEMBAKAU NA-OOGST ===================== -->
 <section class="bagian" id="naoogst">
   <div class="wadah">
     <p class="sub muncul">Bagian 1</p>
@@ -85,7 +80,6 @@
       </article>
     </div>
 
-    <!-- Angka ringkas. Angka dihitung naik oleh beranda.js saat terlihat. -->
     <div class="angka-grid">
       <div class="angka muncul" data-anim="zoom"><b data-hitung="5">5</b><span>fase pertumbuhan</span></div>
       <div class="angka muncul" data-anim="zoom"><b data-hitung="31">31</b><span>kecamatan di Jember</span></div>
@@ -95,7 +89,6 @@
   </div>
 </section>
 
-<!-- ===================== 3. LIMA FASE PERTUMBUHAN ===================== -->
 <section class="bagian bagian-gelap" id="fase">
   <div class="wadah">
     <p class="sub muncul">Bagian 2</p>
@@ -118,7 +111,6 @@
   </div>
 </section>
 
-<!-- ===================== 4. HUBUNGAN AIR DAN STRES ===================== -->
 <section class="bagian" id="air">
   <div class="wadah">
     <p class="sub muncul">Bagian 3</p>
@@ -131,7 +123,6 @@
       <div class="langkah muncul" data-anim="naik"><span>3</span><h3>Vigor &amp; indeks</h3><p>Vigor = 1 &minus; stres terbesar. Indeks kondisi = 100 &times; vigor, lalu dikelompokkan menjadi Baik, Sedang, atau Rendah.</p></div>
     </div>
 
-    <!-- Tabel 1: kebutuhan air tiap fase -->
     <h3 class="judul-tabel muncul">Tabel 1. Kebutuhan air tiap fase</h3>
     <div class="tabel-wrap muncul">
       <table>
@@ -149,7 +140,6 @@
     </div>
     <p class="kutip muncul">Sumber: Kc tembakau dari Brouwer &amp; Heibloem (1986), FAO. ET0 {{ asumsi.eto_mm_hari|int }} mm/hari merupakan asumsi model.</p>
 
-    <!-- Tabel 2: curah hujan vs stres, dihitung langsung oleh model (app.py) -->
     <h3 class="judul-tabel muncul">Tabel 2. Curah hujan dan tingkat stres (contoh fase Vegetatif, ETc {{ contoh[0].etc_skenario_mm|round|int }} mm)</h3>
     <div class="tabel-wrap muncul">
       <table class="tabel-stres">
@@ -173,7 +163,6 @@
     </div>
     <p class="kutip muncul">Nilai dihitung langsung oleh model aplikasi (graphics/growth.py). Ambang basah {{ asumsi.ambang_hujan_basah|int }}–{{ asumsi.batas_hujan_basah|int }} mm adalah asumsi simulasi yang belum dikalibrasi dengan pengamatan lapangan.</p>
 
-    <!-- Tabel 3: temuan literatur -->
     <h3 class="judul-tabel muncul">Tabel 3. Pengaruh air pada tembakau menurut literatur</h3>
     <div class="tabel-wrap muncul">
       <table>
@@ -190,7 +179,6 @@
   </div>
 </section>
 
-<!-- ===================== 5. TEKNIK GRAFIKA ===================== -->
 <section class="bagian bagian-gelap" id="grafika">
   <div class="wadah">
     <p class="sub muncul">Bagian 4</p>
@@ -210,7 +198,6 @@
   </div>
 </section>
 
-<!-- ===================== 6. DATA DAN DAFTAR PUSTAKA ===================== -->
 <section class="bagian" id="sumber">
   <div class="wadah">
     <p class="sub muncul">Bagian 5</p>
@@ -236,7 +223,6 @@
   </div>
 </section>
 
-<!-- ===================== 7. AJAKAN SIMULASI ===================== -->
 <section class="ajakan" id="mulai">
   <div class="wadah">
     <h2 class="muncul" data-anim="zoom">Siap melihat tembakau tumbuh?</h2>
