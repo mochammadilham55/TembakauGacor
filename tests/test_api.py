@@ -13,7 +13,7 @@ class TesApi(unittest.TestCase):
             self.assertIn("kategori_simulasi", jawaban.json["kondisi"])
 
     def test_render_menghasilkan_png(self):
-        jawaban = self.client.get("/render.png?fase=4&hujan=100")
+        jawaban = self.client.get("/render.png?fase=3&hujan=100")
         self.assertEqual(jawaban.status_code, 200)
         self.assertTrue(jawaban.data.startswith(b"\x89PNG\r\n\x1a\n"))
 
@@ -23,7 +23,7 @@ class TesApi(unittest.TestCase):
             self.assertEqual(jawaban.status_code, 200)
 
     def test_umur_menentukan_fase(self):
-        jawaban = self.client.get("/api/info?umur=70&hujan=100")
+        jawaban = self.client.get("/api/info?umur=80&hujan=100")
         self.assertEqual(jawaban.json["kondisi"]["fase"], 2)
         for umur in ("0", "40", "999", "abc"):
             self.assertEqual(self.client.get("/render.png?hujan=100&umur=" + umur).status_code, 200)
@@ -42,9 +42,9 @@ class TesApi(unittest.TestCase):
         self.assertEqual(simulasi.status_code, 200)
         self.assertIn(b'id="gambarA"', simulasi.data)
 
-    def test_daftar_lima_fase(self):
+    def test_daftar_empat_fase(self):
         jawaban = self.client.get("/api/fase")
-        self.assertEqual(len(jawaban.json), 5)
+        self.assertEqual(len(jawaban.json), 4)
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,9 +12,6 @@ HIJAU_UJUNG = rgb255(124, 186, 80)
 KUNING = rgb255(214, 196, 92)
 COKLAT = rgb255(176, 150, 72)
 HIJAU_BATANG = rgb255(70, 118, 48)
-HIJAU_TANGKAI_BUNGA = rgb255(70, 120, 50)
-MERAH_MUDA_BUNGA = rgb255(240, 150, 176)
-KUNING_BENANG_SARI = rgb255(255, 230, 120)
 
 class Ruas(Node):
 
@@ -78,44 +75,6 @@ class Daun(Node):
                     ctx.line_to(xx + arah * w * .7 * (1 - t * .5), yy - L * .09)
                     ctx.stroke()
 
-class Bunga(Node):
-
-    def __init__(self, skala, seed):
-        super().__init__("Bunga")
-        self.skala = skala
-        self.seed = seed
-
-    def draw(self, ctx):
-        acak = random.Random(self.seed)
-        s = self.skala
-        ujung_tangkai = []
-
-        ctx.set_source_rgb(*HIJAU_TANGKAI_BUNGA)
-        ctx.set_line_width(3 * s)
-        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-        for i in range(9):
-            sudut = -math.pi / 2 + (i - 4) * .30
-            panjang = (40 + acak.uniform(0, 22)) * s
-            x = math.cos(sudut) * panjang
-            y = math.sin(sudut) * panjang
-            ctx.move_to(0, 0)
-            ctx.curve_to(x * .3, y * .5, x * .8, y * .8, x, y)
-            ctx.stroke()
-            ujung_tangkai.append((x, y))
-
-        for x, y in ujung_tangkai:
-            for k in range(4):
-                fx = x + acak.uniform(-9, 9) * s
-                fy = y + acak.uniform(-9, 6) * s
-                for p in range(5):
-                    a = p * 2 * math.pi / 5 + k
-                    ctx.arc(fx + math.cos(a) * 4.4 * s, fy + math.sin(a) * 4.4 * s, 3.9 * s, 0, 2 * math.pi)
-                    ctx.set_source_rgb(*MERAH_MUDA_BUNGA)
-                    ctx.fill()
-                ctx.arc(fx, fy, 2.2 * s, 0, 2 * math.pi)
-                ctx.set_source_rgb(*KUNING_BENANG_SARI)
-                ctx.fill()
-
 def bangun_tanaman(kondisi, data_fase, seed):
 
     acak = random.Random(seed)
@@ -123,7 +82,7 @@ def bangun_tanaman(kondisi, data_fase, seed):
     stres = kondisi["stres"]
     kelayuan = kondisi["wilt"]
 
-    perintah = string_tembakau(data_fase["iterasi"], data_fase["bunga"] > 0)
+    perintah = string_tembakau(data_fase["jumlah_daun"])
     jumlah_ruas = max(1, perintah.count("F"))
     tinggi = data_fase["tinggi_dasar"] * (0.75 + 0.25 * vigor)
     panjang_ruas = tinggi / jumlah_ruas
@@ -134,7 +93,6 @@ def bangun_tanaman(kondisi, data_fase, seed):
     tumpukan = []
     sisi = 1
     ruas_ke = 0
-    daun_ke = 0
 
     for huruf in perintah:
         posisi = ruas_ke / max(1, jumlah_ruas - 1)
@@ -162,24 +120,14 @@ def bangun_tanaman(kondisi, data_fase, seed):
                 * (1 - .3 * posisi_daun)
             panjang *= (0.6 + 0.4 * vigor) * acak.uniform(0.93, 1.07)
 
-            kuning_bawah = data_fase["kuning_bawah"]
-            if kuning_bawah:
-                kuning_alami = max(0.0, (kuning_bawah - daun_ke) / kuning_bawah)
-            else:
-                kuning_alami = 0.0
-            kuning = clamp(0.55 * kondisi["stres_kering"] + 0.75 * kondisi["stres_basah"]
-                           + kuning_alami * 0.85, 0, 1)
+            kuning = clamp(0.55 * kondisi["stres_kering"] + 0.75 * kondisi["stres_basah"], 0, 1)
 
             lengkung = sisi * panjang * (.30 - .14 * posisi_daun + kelayuan * .15)
             node_sekarang.add(Daun(panjang, lengkung, kuning))
-            daun_ke += 1
 
         elif huruf == "[":
             tumpukan.append((node_sekarang, sisi))
         elif huruf == "]":
             node_sekarang, sisi = tumpukan.pop()
-        elif huruf == "M":
-            ukuran_bunga = data_fase["bunga"] * (0.6 + 0.4 * vigor)
-            node_sekarang.add(Bunga(ukuran_bunga, seed + 7))
 
     return akar_pohon

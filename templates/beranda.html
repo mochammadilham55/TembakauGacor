@@ -34,7 +34,7 @@
       <span class="kata1" aria-hidden="true">{% for h in "Tembakau" %}<span class="huruf" style="--i:{{ loop.index0 }}">{{ h }}</span>{% endfor %}</span><span class="kata2" aria-hidden="true">{% for h in "Gacor" %}<span class="huruf" style="--i:{{ loop.index0 + 8 }}">{{ h }}</span>{% endfor %}</span>
     </h1>
     <p class="hero-desk">
-      Simulasi interaktif pertumbuhan daun tembakau Na-Oogst pada lima fase, dipengaruhi curah hujan
+      Simulasi interaktif pertumbuhan daun tembakau Na-Oogst pada empat fase, dipengaruhi curah hujan
       bulanan data BPS Kabupaten Jember. Tanaman digambar dengan L-system, scene graph, dan Pycairo.
     </p>
     <div class="hero-tombol">
@@ -92,8 +92,8 @@
 <section class="bagian bagian-gelap" id="fase">
   <div class="wadah">
     <p class="sub muncul">Bagian 2</p>
-    <h2 class="muncul">Lima Fase Pertumbuhan</h2>
-    <p class="pengantar muncul">Simulasi membagi umur tanaman menjadi lima fase. Setiap fase punya koefisien tanaman (Kc) yang menentukan kebutuhan airnya.</p>
+    <h2 class="muncul">Empat Fase Pertumbuhan</h2>
+    <p class="pengantar muncul">Simulasi membagi umur tanaman menjadi empat fase. Setiap fase punya koefisien tanaman (Kc) yang menentukan kebutuhan airnya.</p>
 
     <ol class="linimasa">
       {% for f in fase %}
@@ -107,7 +107,7 @@
       </li>
       {% endfor %}
     </ol>
-    <p class="catatan muncul">Urutan fase (pembibitan, vegetatif awal, vegetatif lanjut, generatif, panen), umur bibit sekitar 40 hari, dan panen daun bawah mulai 65 HST mengacu pada Fefriyanti &amp; Candra (2024). Batas umur fase lainnya adalah asumsi model, bukan standar semua varietas. Nilai Kc mengikuti FAO untuk tanaman tembakau (Brouwer &amp; Heibloem, 1986).</p>
+    <p class="catatan muncul">Umur bibit sekitar 40 hari (5 helai daun, tinggi 10–15 cm), penyiraman harian sampai 30 hari setelah tanam (HST), dan petik daun mulai 47 HST sampai 70 HST mengacu pada paket budi daya tembakau cerutu Besuki dari Balittas (Sholeh, 2008). Panen Na-Oogst di Antirogo, Jember, selesai sekitar 66 HST (Nurindah dkk., 2009). Jumlah daun naik dari 5 helai pada bibit menjadi 24 helai pada tanaman dewasa (Wulandari dkk., 2025). Nilai Kc mengikuti tahap pertumbuhan FAO untuk tembakau (Brouwer &amp; Heibloem, 1986). Fase pembungaan tidak dimodelkan karena belum ada sumber umur berbunga untuk Na-Oogst.</p>
   </div>
 </section>
 
@@ -186,8 +186,8 @@
     <p class="pengantar muncul">Setiap bagian gambar dibuat dengan teknik grafika komputer 2D menggunakan Pycairo.</p>
     <div class="teknik-grid">
       <div class="teknik muncul" data-anim="zoom"><h3>L-system</h3><p>Menyusun urutan batang, cabang, dan daun dari aturan A &rarr; F[+L]F[&minus;L]A.</p></div>
-      <div class="teknik muncul" data-anim="zoom"><h3>Kurva Bézier</h3><p>Membentuk tepi daun, tulang daun, dan tangkai bunga yang melengkung.</p></div>
-      <div class="teknik muncul" data-anim="zoom"><h3>Scene graph</h3><p>Ruas, daun, dan bunga disusun bertingkat; anak ikut bergerak bersama induknya.</p></div>
+      <div class="teknik muncul" data-anim="zoom"><h3>Kurva Bézier</h3><p>Membentuk tepi dan tulang daun yang melengkung.</p></div>
+      <div class="teknik muncul" data-anim="zoom"><h3>Scene graph</h3><p>Ruas, cabang, dan daun disusun bertingkat; anak ikut bergerak bersama induknya.</p></div>
       <div class="teknik muncul" data-anim="zoom"><h3>Transformasi 2D</h3><p>Translate, rotate, dan scale untuk menempatkan dan memiringkan setiap bagian.</p></div>
       <div class="teknik muncul" data-anim="zoom"><h3>Gradien</h3><p>Warna daun hijau ke kuning, langit, matahari, dan tanah basah.</p></div>
       <div class="teknik muncul" data-anim="zoom"><h3>Clipping &amp; masking</h3><p>Retakan hanya di area tanah; bagian bawah awan dibuat transparan.</p></div>
@@ -210,14 +210,15 @@
       <li class="muncul">Brouwer, C., &amp; Heibloem, M. (1986). <i>Irrigation water management: Irrigation water needs</i> (Training Manual No. 3). FAO. <a href="https://www.fao.org/4/s2022e/s2022e00.htm" target="_blank" rel="noopener">fao.org</a></li>
       <li class="muncul">Djumali, &amp; Mulyaningsih, S. (2013). Pengaruh cekaman air terhadap karakter fisiologis tembakau Temanggung dan kaitannya dengan hasil dan kadar nikotin rajangan kering. <i>Buletin Tanaman Tembakau, Serat &amp; Minyak Industri, 5</i>(2), 78–90. <a href="https://repository.pertanian.go.id/items/c837861f-c94e-49b3-86df-e3220cec02d7/full" target="_blank" rel="noopener">repository.pertanian.go.id</a></li>
       <li class="muncul">Eck, D. J. (2023). <i>Introduction to computer graphics</i> (Version 1.4). <a href="https://math.hws.edu/graphicsbook/" target="_blank" rel="noopener">math.hws.edu</a></li>
-      <li class="muncul">Fefriyanti, D. S., &amp; Candra, D. A. (2024). Pengaruh kombinasi waktu tanam dan umur pemberian pupuk kandang tahap II terhadap pertumbuhan vegetatif tanaman tembakau (<i>Nicotiana tabacum</i> L.). <i>Complex: Jurnal Multidisiplin Ilmu Nasional, 1</i>(2), 63–68. <a href="https://doi.org/10.66341/complex.v1i2.41" target="_blank" rel="noopener">doi.org</a></li>
       <li class="muncul">Harlianingtyas, I., Triwidiarto, C., &amp; Kusuma, S. I. (2021). Pengaruh iklim terhadap produksi tembakau Kabupaten Jember. <i>Jurnal Ilmiah Inovasi, 21</i>(2), 86–94. <a href="https://doi.org/10.25047/jii.v21i2.2615" target="_blank" rel="noopener">doi.org</a></li>
       <li class="muncul">Muktianto, R. T., &amp; Diartho, H. C. (2018). Komoditas tembakau Besuki Na-Oogst dalam perspektif pembangunan berkelanjutan di Kabupaten Jember. <i>Caraka Tani: Journal of Sustainable Agriculture, 33</i>(2), 115–125. <a href="https://doi.org/10.20961/carakatani.v33i2.20598" target="_blank" rel="noopener">doi.org</a></li>
       <li class="muncul">Nurhidayati, T., Chanifah, H., Purnobasuki, H., Hariyanto, S., &amp; Jadid, N. (2017). Growth responses of tobacco (<i>Nicotiana tabacum</i> L.) varieties to water logging stress. <i>Bioscience Research, 14</i>(3), 574–581. <a href="https://repository.unair.ac.id/97867" target="_blank" rel="noopener">repository.unair.ac.id</a></li>
+      <li class="muncul">Nurindah, Sunarto, D. A., &amp; Sujak. (2009). Tanaman perangkap untuk pengendalian serangga hama tembakau. <i>Buletin Tanaman Tembakau, Serat &amp; Minyak Industri, 1</i>(2), 55–68. <a href="https://doi.org/10.21082/bultas.v1n2.2009.55-68" target="_blank" rel="noopener">doi.org</a></li>
       <li class="muncul">Prusinkiewicz, P., &amp; Lindenmayer, A. (1990). <i>The algorithmic beauty of plants</i>. Springer. <a href="https://link.springer.com/book/10.1007/978-1-4613-8476-2" target="_blank" rel="noopener">springer.com</a></li>
       <li class="muncul">Pycairo. (n.d.). <i>Pycairo documentation</i>. <a href="https://pycairo.readthedocs.io/en/latest/" target="_blank" rel="noopener">pycairo.readthedocs.io</a></li>
       <li class="muncul">Setyoningrum, F. I., Supriyadi, &amp; Harlianingtyas, I. (2021). Pengaruh curah hujan dan hari hujan terhadap produksi tembakau Na-Oogst di Kabupaten Jember. <i>Agropross, 5</i>, 25–33. <a href="https://proceedings.polije.ac.id/index.php/agropross/article/view/v5-2021-c" target="_blank" rel="noopener">proceedings.polije.ac.id</a></li>
       <li class="muncul">Shi, S.-H., Qiu, C.-W., Holford, P., Wang, F., Yu, S., &amp; Wu, F. (2025). Genotypic differences in morphological, physiological and agronomic traits in response to drought in tobacco genotypes. <i>Plant Growth Regulation, 105</i>, 1043–1056. <a href="https://doi.org/10.1007/s10725-025-01318-2" target="_blank" rel="noopener">doi.org</a></li>
+      <li class="muncul">Sholeh, M. (2008). <i>Paket teknologi budi daya tembakau cerutu besuki di Jember Selatan</i> (hlm. 108–113). Balai Penelitian Tanaman Tembakau dan Serat. <a href="https://repository.pertanian.go.id/handle/123456789/15688" target="_blank" rel="noopener">repository.pertanian.go.id</a></li>
       <li class="muncul">Wulandari, A., Rakhmawati Afrida, I., &amp; Nanda Prafitasari, A. (2025). Identifikasi morfologi tembakau Na-Oogst pada petani tembakau di Kelurahan Antirogo Jember. <i>National Multidisciplinary Sciences, 3</i>(3), 543–549. <a href="https://proceeding.unmuhjember.ac.id/index.php/nms/article/view/724" target="_blank" rel="noopener">proceeding.unmuhjember.ac.id</a></li>
     </ol>
   </div>

@@ -1,6 +1,6 @@
 # TembakauGacor (Flask + Pycairo)
 
-Simulasi interaktif pertumbuhan daun tembakau berdasarkan curah hujan, dalam 5 fase.
+Simulasi interaktif pertumbuhan daun tembakau berdasarkan curah hujan, dalam 4 fase.
 Backend Flask merender gambar dengan **Pycairo**; browser menampilkan gambar,
 slider curah hujan, pilihan data BPS (tahun, kecamatan, bulan), dan pilihan fase.
 
@@ -11,14 +11,16 @@ python app.py                       # buka http://127.0.0.1:5000 (beranda), simu
 ```
 Windows: `pip install pycairo` biasanya sudah membawa cairo (wheel). Jika gagal, pakai WSL/Conda.
 
-## Fase (asumsi)
-1 Persemaian, 2 Pindah tanam, 3 Vegetatif, 4 Pembungaan dan pemangkasan, 5 Pemasakan dan panen daun.
-Rentang hari dan ciri tiap fase ada di `graphics/growth.py` (`FASE`).
+## Fase
+1 Persemaian (0-40 hari sejak sebar), 2 Pindah tanam (0-30 HST), 3 Vegetatif (30-47 HST), 4 Panen daun (47-70 HST).
+Batas fase mengikuti paket budi daya tembakau cerutu Besuki dari Balittas (Sholeh, 2008) dan pengamatan Na-Oogst
+di Antirogo, Jember (Nurindah dkk., 2009). Jumlah daun 5 (bibit) sampai 24 (dewasa) dari Sholeh (2008) dan
+Wulandari dkk. (2025). Fase pembungaan tidak dimodelkan. Rincian ada di `graphics/growth.py` (`FASE`).
 
 ## Teknik Grafika Komputer
 | Teknik | Lokasi |
 |---|---|
-| Hierarchical modeling / Scene graph | `graphics/scene.py` (`Node`); pohon Lahan > Langit, Tanah, Akar, Tanaman > Ruas > Cabang > Daun / Bunga, Cuaca |
+| Hierarchical modeling / Scene graph | `graphics/scene.py` (`Node`); pohon Lahan > Langit, Tanah, Akar, Tanaman > Ruas > Cabang > Daun, Cuaca |
 | Procedural modeling | L-system `A -> F[+L]F[-L]A` (`graphics/lsystem.py`, `graphics/tanaman.py`); akar rekursif, awan, bukit, retakan tanah, hujan acak dengan seed (`graphics/lingkungan.py`) |
 | Transformasi 2D | `translate/rotate/scale` di `Node.render` |
 | Color blending / compositing | gradien, alpha kelembapan tanah, `OPERATOR_MULTIPLY` tint stres (`Cuaca`) |

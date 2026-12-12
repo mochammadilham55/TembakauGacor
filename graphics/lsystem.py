@@ -10,8 +10,10 @@ def ekspansi(aksioma, aturan, iterasi):
         hasil = hasil_baru
     return hasil
 
-def string_tembakau(iterasi, ada_bunga):
-    hasil = ekspansi("A", ATURAN, iterasi)
-    if ada_bunga:
-        return hasil.replace("A", "M")
-    return hasil.replace("A", "")
+def string_tembakau(jumlah_daun):
+    jumlah_daun = max(0, int(jumlah_daun))
+    hasil = ekspansi("A", ATURAN, (jumlah_daun + 1) // 2).replace("A", "")
+    if jumlah_daun % 2:
+        akhir = hasil.rfind("[-L]")
+        hasil = hasil[:akhir] + hasil[akhir + 4:]
+    return hasil

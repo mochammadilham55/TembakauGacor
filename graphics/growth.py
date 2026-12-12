@@ -7,57 +7,48 @@ ASUMSI = {
     "hari_bulan": 30,
     "ambang_hujan_basah": 180.0,
     "batas_hujan_basah": 450.0,
-    "ky_musim_fao": 0.9,
 }
 
 FASE = [
     {
         "nama": "Persemaian",
-        "hari": "0-40 hari sebar",
-        "ciri": "Bibit kecil dengan beberapa helai daun",
-        "iterasi": 2, "tinggi_dasar": 28, "panjang_daun_maks": 36, "bunga": 0.0,
-        "kuning_bawah": 0, "tebal": 3, "skala": 2.0, "akar": 0.18, "kc": 0.35, "layu_awal": 0.0,
+        "hari": "0-40 hari sejak sebar",
+        "ciri": "Bibit tumbuh sampai 5 helai daun dengan tinggi 10-15 cm",
+        "jumlah_daun": 5, "tinggi_dasar": 28, "panjang_daun_maks": 36,
+        "tebal": 3, "skala": 2.0, "akar": 0.18, "kc": 0.35,
         "umur": (0, 40),
     },
     {
         "nama": "Pindah tanam",
-        "hari": "0-14 hari setelah tanam",
-        "ciri": "Bibit baru di lahan, daun masih kecil dan mudah layu",
-        "iterasi": 3, "tinggi_dasar": 46, "panjang_daun_maks": 54, "bunga": 0.0,
-        "kuning_bawah": 0, "tebal": 4, "skala": 1.6, "akar": 0.3, "kc": 0.35, "layu_awal": 0.5,
-        "umur": (40, 55),
+        "hari": "0-30 hari setelah tanam",
+        "ciri": "Bibit di lahan, disiram setiap hari sampai 30 hari setelah tanam",
+        "jumlah_daun": 17, "tinggi_dasar": 150, "panjang_daun_maks": 80,
+        "tebal": 5, "skala": 1.2, "akar": 0.55, "kc": 0.35,
+        "umur": (40, 70),
     },
     {
         "nama": "Vegetatif",
-        "hari": "15-45 hari setelah tanam",
-        "ciri": "Batang meninggi, daun makin banyak dan lebar",
-        "iterasi": 8, "tinggi_dasar": 175, "panjang_daun_maks": 92, "bunga": 0.0,
-        "kuning_bawah": 0, "tebal": 6, "skala": 1.0, "akar": 0.65, "kc": 0.75, "layu_awal": 0.0,
-        "umur": (55, 85),
+        "hari": "30-47 hari setelah tanam",
+        "ciri": "Batang meninggi dan daun bertambah sampai lengkap",
+        "jumlah_daun": 24, "tinggi_dasar": 262, "panjang_daun_maks": 110,
+        "tebal": 7, "skala": 1.0, "akar": 0.9, "kc": 0.75,
+        "umur": (70, 87),
     },
     {
-        "nama": "Pembungaan dan pemangkasan",
-        "hari": "45-65 hari setelah tanam",
-        "ciri": "Bunga muncul di pucuk, lalu pucuk dipangkas",
-        "iterasi": 12, "tinggi_dasar": 262, "panjang_daun_maks": 110, "bunga": 0.9,
-        "kuning_bawah": 0, "tebal": 7, "skala": 1.0, "akar": 0.9, "kc": 1.1, "layu_awal": 0.0,
-        "umur": (85, 105),
-    },
-    {
-        "nama": "Pemasakan dan panen daun",
-        "hari": "65-110 hari setelah tanam",
-        "ciri": "Daun bawah menguning dan siap dipetik bertahap",
-        "iterasi": 12, "tinggi_dasar": 255, "panjang_daun_maks": 106, "bunga": 0.0,
-        "kuning_bawah": 6, "tebal": 7, "skala": 1.0, "akar": 1.0, "kc": 0.9, "layu_awal": 0.1,
-        "umur": (105, 150),
+        "nama": "Panen daun",
+        "hari": "47-70 hari setelah tanam",
+        "ciri": "Daun dipetik bertahap setiap 2 hari, sekitar 10 kali petik",
+        "jumlah_daun": 24, "tinggi_dasar": 262, "panjang_daun_maks": 110,
+        "tebal": 7, "skala": 1.0, "akar": 1.0, "kc": 0.9,
+        "umur": (87, 110),
     },
 ]
 
-KECAMBAH = dict(FASE[0], iterasi=1, tinggi_dasar=6, panjang_daun_maks=8, tebal=1.5, akar=0.03)
+KECAMBAH = dict(FASE[0], jumlah_daun=2, tinggi_dasar=6, panjang_daun_maks=8, tebal=1.5, akar=0.03)
 
 UMUR_MAKS = FASE[-1]["umur"][1]
 
-KUNCI_TUMBUH = ("tinggi_dasar", "panjang_daun_maks", "bunga", "tebal", "skala", "akar")
+KUNCI_TUMBUH = ("tinggi_dasar", "panjang_daun_maks", "tebal", "skala", "akar")
 
 def lerp(a, b, t):
     return a + (b - a) * t
@@ -74,8 +65,7 @@ def fase_antara(fase, tumbuh):
     hasil = dict(akhir)
     for kunci in KUNCI_TUMBUH:
         hasil[kunci] = lerp(awal[kunci], akhir[kunci], t)
-    hasil["iterasi"] = round(lerp(awal["iterasi"], akhir["iterasi"], t))
-    hasil["kuning_bawah"] = round(lerp(awal["kuning_bawah"], akhir["kuning_bawah"], t))
+    hasil["jumlah_daun"] = round(lerp(awal["jumlah_daun"], akhir["jumlah_daun"], t))
     return hasil
 
 def fase_dari_umur(umur):
@@ -92,7 +82,7 @@ def tentukan_kategori(vigor):
         return "Sedang"
     return "Rendah"
 
-def buat_catatan(nomor_fase, data_fase, kebutuhan_air, stres_kering, stres_basah, vigor):
+def buat_catatan(data_fase, kebutuhan_air, stres_kering, stres_basah):
     catatan = [
         f"Kc FAO {data_fase['kc']:.2f}; ETc skenario {kebutuhan_air:.0f} mm per 30 hari "
         f"(ET0 asumsi {ASUMSI['eto_mm_hari']:.1f} mm/hari)."
@@ -104,10 +94,6 @@ def buat_catatan(nomor_fase, data_fase, kebutuhan_air, stres_kering, stres_basah
     else:
         catatan.append("Tidak ada tekanan air pada skenario ini; bukan jaminan kondisi tanaman aktual.")
 
-    if nomor_fase == 1 and vigor < 0.6:
-        catatan.append("Kelayuan pindah tanam merupakan parameter visual.")
-    if nomor_fase == 4 and stres_basah > 0:
-        catatan.append("Pada pemasakan daun, hujan berlebih dapat memengaruhi pemasakan; mutu daun tidak dihitung.")
     return catatan
 
 def hitung_kondisi(fase, hujan):
@@ -128,7 +114,7 @@ def hitung_kondisi(fase, hujan):
 
     vigor = 1.0 - max(stres_kering, stres_basah)
     kategori = tentukan_kategori(vigor)
-    kelayuan = clamp(data_fase["layu_awal"] + 0.9 * (1 - vigor), 0, 1)
+    kelayuan = clamp(0.9 * (1 - vigor), 0, 1)
 
     return {
         "fase": nomor_fase,
@@ -145,9 +131,9 @@ def hitung_kondisi(fase, hujan):
         "stres_basah": round(stres_basah, 3),
         "stres": round(1 - vigor, 3),
         "indeks_kondisi": int(round(100 * vigor)),
-        "jumlah_daun": 2 * data_fase["iterasi"],
+        "jumlah_daun": data_fase["jumlah_daun"],
         "mutu": kategori,
         "kategori_simulasi": kategori,
         "wilt": round(kelayuan, 3),
-        "catatan": buat_catatan(nomor_fase, data_fase, kebutuhan_air, stres_kering, stres_basah, vigor),
+        "catatan": buat_catatan(data_fase, kebutuhan_air, stres_kering, stres_basah),
     }

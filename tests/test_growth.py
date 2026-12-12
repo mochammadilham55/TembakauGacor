@@ -3,7 +3,7 @@ import unittest
 from graphics.growth import FASE, KECAMBAH, fase_antara, fase_dari_umur, hitung_kondisi
 from graphics.lsystem import ekspansi, ATURAN, string_tembakau
 
-KC_FASE = (0.35, 0.35, 0.75, 1.10, 0.90)
+KC_FASE = (0.35, 0.35, 0.75, 0.90)
 ET0_SEBULAN = 120
 
 class TesModelAir(unittest.TestCase):
@@ -46,38 +46,42 @@ class TesLSystem(unittest.TestCase):
 
     def test_jumlah_daun_sama_dengan_huruf_L(self):
         for nomor, data_fase in enumerate(FASE):
-            string = string_tembakau(data_fase["iterasi"], False)
+            string = string_tembakau(data_fase["jumlah_daun"])
             self.assertEqual(hitung_kondisi(nomor, 150)["jumlah_daun"], string.count("L"))
 
-    def test_bunga_hanya_jika_diminta(self):
-        self.assertIn("M", string_tembakau(3, True))
-        self.assertNotIn("M", string_tembakau(3, False))
-        self.assertNotIn("A", string_tembakau(3, False))
+    def test_jumlah_daun_ganjil_dan_genap(self):
+        for jumlah in range(0, 25):
+            string = string_tembakau(jumlah)
+            self.assertEqual(string.count("L"), jumlah)
+            self.assertNotIn("A", string)
+            self.assertEqual(string.count("["), string.count("]"))
 
 class TesAnimasiTumbuh(unittest.TestCase):
     def test_ujung_animasi_sama_dengan_fase(self):
         for nomor in range(1, len(FASE)):
             self.assertEqual(fase_antara(nomor, 1), FASE[nomor])
             self.assertEqual(fase_antara(nomor, 0)["tinggi_dasar"], FASE[nomor - 1]["tinggi_dasar"])
-        self.assertEqual(fase_antara(0, 0)["iterasi"], KECAMBAH["iterasi"])
+        self.assertEqual(fase_antara(0, 0)["jumlah_daun"], KECAMBAH["jumlah_daun"])
 
     def test_tanaman_makin_tinggi_dan_berdaun_saat_tumbuh(self):
-        for nomor in range(3):
+        for nomor in range(len(FASE)):
             tinggi = [fase_antara(nomor, t / 10)["tinggi_dasar"] * fase_antara(nomor, t / 10)["skala"] for t in range(11)]
-            daun = [fase_antara(nomor, t / 10)["iterasi"] for t in range(11)]
+            daun = [fase_antara(nomor, t / 10)["jumlah_daun"] for t in range(11)]
             self.assertEqual(tinggi, sorted(tinggi))
             self.assertEqual(daun, sorted(daun))
 
-if __name__ == "__main__":
-    unittest.main()
 
 class TesUmurTanaman(unittest.TestCase):
     def test_umur_menjadi_fase_dan_tumbuh(self):
         self.assertEqual(fase_dari_umur(0), (0, 0.0))
         self.assertEqual(fase_dari_umur(40), (0, 1.0))
-        self.assertEqual(fase_dari_umur(70), (2, 0.5))
-        self.assertEqual(fase_dari_umur(150), (4, 1.0))
+        self.assertEqual(fase_dari_umur(70), (1, 1.0))
+        self.assertEqual(fase_dari_umur(80), (2, (80 - 70) / 17))
+        self.assertEqual(fase_dari_umur(110), (3, 1.0))
 
     def test_rentang_umur_fase_bersambung(self):
         for nomor in range(1, len(FASE)):
             self.assertEqual(FASE[nomor]["umur"][0], FASE[nomor - 1]["umur"][1])
+
+if __name__ == "__main__":
+    unittest.main()
