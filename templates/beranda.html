@@ -101,7 +101,7 @@
         <span class="nomor">{{ loop.index }}</span>
         <div>
           <h3>{{ f.nama }}</h3>
-          <p class="umur">{{ f.hari }} &middot; Kc {{ '%.2f'|format(f.kc)|replace('.', ',') }} &middot; butuh &plusmn;{{ f.etc_skenario_mm|round|int }} mm air per 30 hari</p>
+          <p class="umur">{{ f.hari }} &middot; Kc {{ '%.2f'|format(f.kc)|replace('.', ',') }} &middot; butuh &plusmn;{{ f.etc_skenario_mm|round|int }} mm air per 30 hari (ET0 rata-rata)</p>
           <p>{{ f.ciri }}</p>
         </div>
       </li>
@@ -118,7 +118,7 @@
     <p class="pengantar muncul">Tanaman bisa stres karena <b>kekurangan</b> air maupun <b>kelebihan</b> air. Model simulasi menghitungnya dalam tiga langkah.</p>
 
     <div class="langkah-grid">
-      <div class="langkah muncul" data-anim="naik"><span>1</span><h3>Kebutuhan air</h3><p>ETc = Kc &times; ET0. ET0 diasumsikan {{ asumsi.eto_mm_hari|int }} mm/hari &times; {{ asumsi.hari_bulan }} hari = {{ (asumsi.eto_mm_hari * asumsi.hari_bulan)|int }} mm per bulan.</p></div>
+      <div class="langkah muncul" data-anim="naik"><span>1</span><h3>Kebutuhan air</h3><p>ETc = Kc &times; ET0. Jika bulan data BPS dipilih, ET0 memakai nilai bulan itu dikali jumlah harinya (Tabel 2). Jika curah hujan diatur dengan slider, ET0 memakai rata-rata Jember {{ '%.2f'|format(asumsi.eto_mm_hari)|replace('.', ',') }} mm/hari &times; {{ asumsi.hari_bulan }} hari = {{ ('%.1f'|format(asumsi.eto_mm_hari * asumsi.hari_bulan))|replace('.', ',') }} mm.</p></div>
       <div class="langkah muncul" data-anim="naik"><span>2</span><h3>Stres kering &amp; basah</h3><p>Hujan di bawah ETc menimbulkan stres kering. Hujan di atas {{ asumsi.ambang_hujan_basah|int }} mm menimbulkan stres basah yang penuh pada {{ asumsi.batas_hujan_basah|int }} mm.</p></div>
       <div class="langkah muncul" data-anim="naik"><span>3</span><h3>Vigor &amp; indeks</h3><p>Vigor = 1 &minus; stres terbesar. Indeks kondisi = 100 &times; vigor, lalu dikelompokkan menjadi Baik, Sedang, atau Rendah.</p></div>
     </div>
@@ -132,15 +132,39 @@
           <tr class="baris" style="--urut:{{ loop.index0 }}">
             <td>{{ f.nama }}</td>
             <td>{{ '%.2f'|format(f.kc)|replace('.', ',') }}</td>
-            <td>{{ f.etc_skenario_mm|round|int }} mm per 30 hari</td>
+            <td>{{ f.etc_skenario_mm|round|int }} mm per 30 hari (ET0 rata-rata)</td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-    <p class="kutip muncul">Sumber: Kc tembakau dari Brouwer &amp; Heibloem (1986), FAO. ET0 {{ asumsi.eto_mm_hari|int }} mm/hari dipilih dari kisaran ET0 daerah tropis lembap 3–5 mm/hari (Allen dkk., 1998), tetapi tetap asumsi karena bukan ET0 terukur di Jember.</p>
+    <p class="kutip muncul">Sumber: Kc tembakau dari Brouwer &amp; Heibloem (1986), FAO; rumus ETc = Kc &times; ET0 dari Allen dkk. (1998); ET0 dari Fitriani dkk. (2024).</p>
 
-    <h3 class="judul-tabel muncul">Tabel 2. Curah hujan dan tingkat stres (contoh fase Vegetatif, ETc {{ contoh[0].etc_skenario_mm|round|int }} mm)</h3>
+    <h3 class="judul-tabel muncul">Tabel 2. ET0 bulanan Jember</h3>
+    <div class="tabel-wrap muncul">
+      <table>
+        <thead><tr><th>Bulan</th><th>ET0 (mm/hari)</th><th>Jumlah hari</th><th>ET0 sebulan</th></tr></thead>
+        <tbody>
+          {% for e in eto %}
+          <tr class="baris" style="--urut:{{ loop.index0 }}">
+            <td>{{ e.bulan }}</td>
+            <td>{{ '%.2f'|format(e.mm_hari)|replace('.', ',') }}</td>
+            <td>{{ e.hari }}</td>
+            <td>{{ ('%.1f'|format(e.mm_bulan))|replace('.', ',') }} mm</td>
+          </tr>
+          {% endfor %}
+          <tr class="baris" style="--urut:12">
+            <td><b>Rata-rata (mode slider)</b></td>
+            <td><b>{{ '%.2f'|format(asumsi.eto_mm_hari)|replace('.', ',') }}</b></td>
+            <td>{{ asumsi.hari_bulan }}</td>
+            <td><b>{{ ('%.1f'|format(asumsi.eto_mm_hari * asumsi.hari_bulan))|replace('.', ',') }} mm</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="kutip muncul">Sumber: ET0 metode FAO Penman-Monteith dari stasiun cuaca otomatis Fakultas Pertanian Universitas Jember di Sumbersari, Juli 2022–Juni 2023 (Fitriani dkk., 2024). Nilai ini berasal dari satu stasiun dan satu tahun data, sehingga dipakai sama untuk semua kecamatan dan tahun data BPS.</p>
+
+    <h3 class="judul-tabel muncul">Tabel 3. Curah hujan dan tingkat stres (contoh fase Vegetatif dengan ET0 rata-rata, ETc {{ contoh[0].etc_skenario_mm|round|int }} mm)</h3>
     <div class="tabel-wrap muncul">
       <table class="tabel-stres">
         <thead>
@@ -163,7 +187,7 @@
     </div>
     <p class="kutip muncul">Nilai dihitung langsung oleh model aplikasi (graphics/growth.py). Ambang awal stres basah {{ asumsi.ambang_hujan_basah|int }} mm mengacu pada curah hujan bagi tembakau sekitar 175 mm per bulan (Wahyudi dkk., 2024), dan batas {{ asumsi.batas_hujan_basah|int }} mm berada pada kategori hujan bulanan tinggi BMKG, yaitu 300–500 mm (Badan Meteorologi, Klimatologi, dan Geofisika, n.d.). Kedua ambang tetap asumsi simulasi yang belum dikalibrasi dengan pengamatan lapangan.</p>
 
-    <h3 class="judul-tabel muncul">Tabel 3. Pengaruh air pada tembakau menurut literatur</h3>
+    <h3 class="judul-tabel muncul">Tabel 4. Pengaruh air pada tembakau menurut literatur</h3>
     <div class="tabel-wrap muncul">
       <table>
         <thead><tr><th>Temuan</th><th>Sumber</th></tr></thead>
@@ -212,6 +236,7 @@
       <li class="muncul">Brouwer, C., &amp; Heibloem, M. (1986). <i>Irrigation water management: Irrigation water needs</i> (Training Manual No. 3). FAO. <a href="https://www.fao.org/4/s2022e/s2022e00.htm" target="_blank" rel="noopener">fao.org</a></li>
       <li class="muncul">Djumali, &amp; Mulyaningsih, S. (2013). Pengaruh cekaman air terhadap karakter fisiologis tembakau Temanggung dan kaitannya dengan hasil dan kadar nikotin rajangan kering. <i>Buletin Tanaman Tembakau, Serat &amp; Minyak Industri, 5</i>(2), 78–90. <a href="https://repository.pertanian.go.id/items/c837861f-c94e-49b3-86df-e3220cec02d7/full" target="_blank" rel="noopener">repository.pertanian.go.id</a></li>
       <li class="muncul">Eck, D. J. (2023). <i>Introduction to computer graphics</i> (Version 1.4). <a href="https://math.hws.edu/graphicsbook/" target="_blank" rel="noopener">math.hws.edu</a></li>
+      <li class="muncul">Fitriani, V., Bowo, C., Mandala, M., &amp; La Gandri. (2024). Comparison of empirical methods to estimated reference evapotranspiration. <i>Jurnal Ilmiah Rekayasa Pertanian dan Biosistem, 12</i>(2), 177–192. <a href="https://doi.org/10.29303/jrpb.v12i2.629" target="_blank" rel="noopener">https://doi.org/10.29303/jrpb.v12i2.629</a></li>
       <li class="muncul">Harlianingtyas, I., Triwidiarto, C., &amp; Kusuma, S. I. (2021). Pengaruh iklim terhadap produksi tembakau Kabupaten Jember. <i>Jurnal Ilmiah Inovasi, 21</i>(2), 86–94. <a href="https://doi.org/10.25047/jii.v21i2.2615" target="_blank" rel="noopener">doi.org</a></li>
       <li class="muncul">Muktianto, R. T., &amp; Diartho, H. C. (2018). Komoditas tembakau Besuki Na-Oogst dalam perspektif pembangunan berkelanjutan di Kabupaten Jember. <i>Caraka Tani: Journal of Sustainable Agriculture, 33</i>(2), 115–125. <a href="https://doi.org/10.20961/carakatani.v33i2.20598" target="_blank" rel="noopener">doi.org</a></li>
       <li class="muncul">Nurhidayati, T., Chanifah, H., Purnobasuki, H., Hariyanto, S., &amp; Jadid, N. (2017). Growth responses of tobacco (<i>Nicotiana tabacum</i> L.) varieties to water logging stress. <i>Bioscience Research, 14</i>(3), 574–581. <a href="https://repository.unair.ac.id/97867" target="_blank" rel="noopener">repository.unair.ac.id</a></li>

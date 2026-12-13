@@ -1,6 +1,8 @@
 import unittest
 
 from app import app
+from graphics.growth import fase_dari_umur
+from graphics.renderer import bangun_scene
 
 class TesApi(unittest.TestCase):
     def setUp(self):
@@ -28,6 +30,24 @@ class TesApi(unittest.TestCase):
         for umur in ("0", "40", "999", "abc"):
             self.assertEqual(self.client.get("/render.png?hujan=100&umur=" + umur).status_code, 200)
 
+    def test_bulan_memakai_et0_bulan_itu(self):
+        oktober = self.client.get("/api/info?umur=100&hujan=60&bulan=Oktober").json["kondisi"]
+        manual = self.client.get("/api/info?umur=100&hujan=60&bulan=xyz").json["kondisi"]
+        self.assertEqual(oktober["bulan"], "Oktober")
+        self.assertEqual(oktober["hari_bulan"], 31)
+        self.assertIsNone(manual["bulan"])
+        self.assertEqual(manual["eto_mm_hari"], 2.52)
+        self.assertEqual(self.client.get("/render.png?umur=100&hujan=60&bulan=Oktober").status_code, 200)
+
+    def test_jumlah_daun_panel_sama_dengan_gambar(self):
+        def hitung(node):
+            return (node.name == "Daun") + sum(hitung(anak) for anak in node.children)
+        for umur in (0, 20, 55, 80, 87, 110):
+            fase, tumbuh = fase_dari_umur(umur)
+            kondisi = self.client.get("/api/info?hujan=150&umur=%d" % umur).json["kondisi"]
+            lahan, _ = bangun_scene(fase, 150, 1, round(tumbuh, 2))
+            self.assertEqual(kondisi["jumlah_daun"], hitung(lahan))
+
     def test_data_berisi_744_baris(self):
         jawaban = self.client.get("/api/data")
         self.assertEqual(jawaban.status_code, 200)
@@ -45,6 +65,7 @@ class TesApi(unittest.TestCase):
     def test_daftar_empat_fase(self):
         jawaban = self.client.get("/api/fase")
         self.assertEqual(len(jawaban.json), 4)
+        self.assertEqual(len(jawaban.json[0]["kebutuhan_air_bulan"]), 12)
 
 if __name__ == "__main__":
     unittest.main()

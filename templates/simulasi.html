@@ -87,7 +87,7 @@
 
 <dialog id="dlgModel" aria-labelledby="judulModel">
   <h2 id="judulModel">Tentang model</h2>
-  <p>Kebutuhan air skenario memakai Kc FAO dan ET0 asumsi {{ asumsi.eto_mm_hari }} mm/hari selama {{ asumsi.hari_bulan }} hari. Hujan tinggi di atas {{ asumsi.ambang_hujan_basah|int }} mm/bulan memicu tekanan basah visual (asumsi). Bukan pengukuran stres, prediksi agronomi atau mutu daun.</p>
+  <p>Kebutuhan air memakai Kc FAO dan ET0 Jember (Fitriani dkk., 2024): ET0 bulan terpilih dikali jumlah hari bulan itu saat memakai data BPS, atau ET0 rata-rata {{ asumsi.eto_mm_hari }} mm/hari selama {{ asumsi.hari_bulan }} hari saat memakai slider. Hujan tinggi di atas {{ asumsi.ambang_hujan_basah|int }} mm/bulan memicu tekanan basah visual (asumsi). Bukan pengukuran stres, prediksi agronomi atau mutu daun.</p>
   <h3>Sumber data</h3>
   <p id="o_sumber">Mode manual: curah hujan diatur dengan slider.</p>
   <form method="dialog"><button>Tutup</button></form>

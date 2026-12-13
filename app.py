@@ -5,7 +5,7 @@ from functools import lru_cache
 
 from flask import Flask, Response, jsonify, render_template, request
 
-from graphics.growth import ASUMSI, FASE, MAX_HUJAN, UMUR_MAKS, fase_dari_umur, hitung_kondisi
+from graphics.growth import ASUMSI, ETO_BULANAN, FASE, HARI_BULAN, MAX_HUJAN, UMUR_MAKS, fase_dari_umur, hitung_kondisi
 from graphics.renderer import info_scene, render_png
 
 app = Flask(__name__)
@@ -30,7 +30,10 @@ def ambil_parameter():
         tumbuh = ambil_angka("tumbuh", 1, 0, 1)
     hujan = ambil_angka("hujan", 100, 0, MAX_HUJAN)
     seed = int(ambil_angka("seed", 1, 0, 99999))
-    return fase, hujan, seed, round(tumbuh, 2)
+    bulan = request.args.get("bulan")
+    if bulan not in ETO_BULANAN:
+        bulan = None
+    return fase, hujan, seed, round(tumbuh, 2), bulan
 
 @lru_cache(maxsize=1)
 def muat_data():
@@ -44,7 +47,9 @@ FASE_CONTOH = 2
 def beranda():
     contoh = [hitung_kondisi(FASE_CONTOH, h) | {"hujan": h} for h in CONTOH_HUJAN]
     fase = [hitung_kondisi(i, 100) for i in range(len(FASE))]
-    return render_template("beranda.html", asumsi=ASUMSI, contoh=contoh, fase=fase)
+    eto = [{"bulan": b, "mm_hari": e, "hari": HARI_BULAN[b], "mm_bulan": round(e * HARI_BULAN[b], 1)}
+           for b, e in ETO_BULANAN.items()]
+    return render_template("beranda.html", asumsi=ASUMSI, contoh=contoh, fase=fase, eto=eto)
 
 @app.route("/simulasi")
 def simulasi():
@@ -52,14 +57,14 @@ def simulasi():
 
 @app.route("/render.png")
 def render():
-    fase, hujan, seed, tumbuh = ambil_parameter()
-    gambar = render_png(fase, hujan, seed, tumbuh)
+    fase, hujan, seed, tumbuh, bulan = ambil_parameter()
+    gambar = render_png(fase, hujan, seed, tumbuh, bulan)
     return Response(gambar, mimetype="image/png", headers={"Cache-Control": "no-store"})
 
 @app.route("/api/info")
 def info():
-    fase, hujan, seed, tumbuh = ambil_parameter()
-    kondisi, jumlah_node, pohon = info_scene(fase, hujan, seed, tumbuh)
+    fase, hujan, seed, tumbuh, bulan = ambil_parameter()
+    kondisi, jumlah_node, pohon = info_scene(fase, hujan, seed, tumbuh, bulan)
     return jsonify({"kondisi": kondisi, "jumlah_node": jumlah_node, "scene_graph": pohon})
 
 @app.route("/api/fase")
@@ -70,6 +75,7 @@ def fase_list():
             "no": i + 1, "nama": f["nama"], "hari": f["hari"], "ciri": f["ciri"],
             "umur": f["umur"],
             "kebutuhan_air": hitung_kondisi(i, 0)["etc_skenario_mm"],
+            "kebutuhan_air_bulan": {b: hitung_kondisi(i, 0, b)["etc_skenario_mm"] for b in ETO_BULANAN},
         })
     return jsonify(daftar)
 

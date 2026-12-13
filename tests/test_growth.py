@@ -1,10 +1,10 @@
 import unittest
 
-from graphics.growth import FASE, KECAMBAH, fase_antara, fase_dari_umur, hitung_kondisi
+from graphics.growth import ETO_BULANAN, FASE, HARI_BULAN, KECAMBAH, fase_antara, fase_dari_umur, hitung_kondisi
 from graphics.lsystem import ekspansi, ATURAN, string_tembakau
 
 KC_FASE = (0.35, 0.35, 0.75, 0.90)
-ET0_SEBULAN = 120
+ET0_SEBULAN = 2.52 * 30
 
 class TesModelAir(unittest.TestCase):
     def test_hujan_nol_membuat_stres_kering(self):
@@ -27,6 +27,25 @@ class TesModelAir(unittest.TestCase):
             self.assertAlmostEqual(setengah["etc_skenario_mm"], kebutuhan)
             self.assertEqual(setengah["stres_kering"], 0.5)
             self.assertEqual(hitung_kondisi(nomor, kebutuhan)["indeks_kondisi"], 100)
+
+    def test_et0_bulanan_dari_fitriani(self):
+        self.assertEqual(len(ETO_BULANAN), 12)
+        self.assertAlmostEqual(sum(ETO_BULANAN.values()) / 12, 2.52, places=2)
+        self.assertEqual(sum(HARI_BULAN.values()), 365)
+        oktober = hitung_kondisi(3, 0, "Oktober")
+        self.assertEqual((oktober["eto_mm_hari"], oktober["hari_bulan"]), (2.47, 31))
+        self.assertAlmostEqual(oktober["etc_skenario_mm"], round(0.90 * 2.47 * 31, 2))
+        self.assertEqual(hitung_kondisi(2, 0, "Februari")["hari_bulan"], 28)
+
+    def test_keterangan_umur_fase_tidak_tertimpa(self):
+        for nomor, data_fase in enumerate(FASE):
+            self.assertEqual(hitung_kondisi(nomor, 100, "Mei")["hari"], data_fase["hari"])
+
+    def test_tanpa_bulan_memakai_et0_rata_rata(self):
+        for bulan in (None, "", "Bulan13"):
+            hasil = hitung_kondisi(3, 60, bulan)
+            self.assertIsNone(hasil["bulan"])
+            self.assertEqual((hasil["eto_mm_hari"], hasil["hari_bulan"]), (2.52, 30))
 
     def test_stres_basah_antara_180_dan_450_mm(self):
         for nomor in range(len(FASE)):

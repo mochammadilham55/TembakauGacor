@@ -14,6 +14,7 @@ let nomorPermintaan = 0;
 let gambarDepan = "A";
 let faseTampil = -1;
 let umurTampil = -1;
+let bulanAktif = "";
 let sibuk = false;
 let antri = false;
 
@@ -50,7 +51,11 @@ function aturZonaHujan() {
   const slider = $("hujan");
   const maks = Number(slider.max);
   const hujan = Number(slider.value);
-  const butuh = daftarFase.length ? daftarFase[fase].kebutuhan_air : 0;
+  let butuh = 0;
+  if (daftarFase.length) {
+    const f = daftarFase[fase];
+    butuh = bulanAktif ? f.kebutuhan_air_bulan[bulanAktif] : f.kebutuhan_air;
+  }
   const ambang = Number(slider.dataset.ambang);
   const batas = Number(slider.dataset.batas);
 
@@ -91,7 +96,9 @@ function aturZonaHujan() {
 }
 
 function buatQuery(u) {
-  return "umur=" + u + "&hujan=" + $("hujan").value;
+  let query = "umur=" + u + "&hujan=" + $("hujan").value;
+  if (bulanAktif) query += "&bulan=" + encodeURIComponent(bulanAktif);
+  return query;
 }
 
 function tunggu(ms) {
@@ -377,12 +384,14 @@ function terapkanData() {
     return r.tahun === tahun && r.wilayah === kecamatan && r.bulan === bulan;
   });
 
+  const bulanLama = bulanAktif;
+  bulanAktif = "";
   if (!baris) {
     const nilaiTurun = aturModeManual();
     $("ketdata").textContent = "Pilih bulan untuk memakai data BPS, atau atur slider secara manual (0-" + MAKS_MANUAL + " mm).";
     aturSumber(null);
     aturZonaHujan();
-    if (nilaiTurun) perbarui();
+    if (nilaiTurun || bulanLama) perbarui();
     return;
   }
 
@@ -395,6 +404,7 @@ function terapkanData() {
 
   $("hujan").max = Math.max(MAKS_MANUAL, Math.ceil(nilai));
   $("hujan").value = nilai;
+  bulanAktif = baris.bulan;
   $("ketdata").textContent = baris.bulan + " " + baris.tahun + ", Kec. " + baris.wilayah + ": " +
     baris.curah_hujan_mm + " mm (rata-rata " + baris.jumlah_stasiun + " stasiun, " + baris.status_data + ")";
   aturSumber(baris);
@@ -411,6 +421,7 @@ $("bulan").addEventListener("change", terapkanData);
 
 $("hujan").addEventListener("input", function () {
   $("bulan").value = "";
+  bulanAktif = "";
   aturModeManual();
   $("ketdata").textContent = "Mode manual (0-" + MAKS_MANUAL + " mm).";
   aturSumber(null);

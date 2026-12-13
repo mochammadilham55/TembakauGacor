@@ -18,10 +18,11 @@ class Polibag(Node):
         ctx.set_source_rgb(0.27, 0.27, 0.3)
         ctx.fill()
 
-def bangun_scene(fase, hujan, seed, tumbuh=1.0):
+def bangun_scene(fase, hujan, seed, tumbuh=1.0, bulan=None):
 
-    kondisi = hitung_kondisi(fase, hujan)
+    kondisi = hitung_kondisi(fase, hujan, bulan)
     data_fase = fase_antara(kondisi["fase"], tumbuh)
+    kondisi["jumlah_daun"] = data_fase["jumlah_daun"]
 
     lahan = Node("Lahan")
     lahan.add(Langit(hujan, seed))
@@ -38,8 +39,8 @@ def bangun_scene(fase, hujan, seed, tumbuh=1.0):
     return lahan, kondisi
 
 @lru_cache(maxsize=64)
-def render_png(fase, hujan, seed=1, tumbuh=1.0):
-    lahan, _ = bangun_scene(fase, hujan, seed, tumbuh)
+def render_png(fase, hujan, seed=1, tumbuh=1.0, bulan=None):
+    lahan, _ = bangun_scene(fase, hujan, seed, tumbuh, bulan)
     permukaan = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     ctx = cairo.Context(permukaan)
     ctx.set_antialias(cairo.ANTIALIAS_BEST)
@@ -48,6 +49,6 @@ def render_png(fase, hujan, seed=1, tumbuh=1.0):
     permukaan.write_to_png(buffer)
     return buffer.getvalue()
 
-def info_scene(fase, hujan, seed=1, tumbuh=1.0):
-    lahan, kondisi = bangun_scene(fase, hujan, seed, tumbuh)
+def info_scene(fase, hujan, seed=1, tumbuh=1.0, bulan=None):
+    lahan, kondisi = bangun_scene(fase, hujan, seed, tumbuh, bulan)
     return kondisi, lahan.count(), lahan.to_dict(max_depth=32)

@@ -44,7 +44,8 @@ Model hanya memakai **curah hujan bulanan (mm/bulan)**; variabel suhu sudah diha
 - `data/iklim_contoh.csv`: data SINTETIS lama, tidak lagi dipakai aplikasi.
 
 ## Asumsi model (bukan data resmi)
-Kebutuhan air tiap fase = Kc FAO x ET0 asumsi (4 mm/hari x 30 hari). Stres kering = 1 - hujan/kebutuhan air;
+Kebutuhan air tiap fase = Kc FAO x ET0 Jember (Fitriani dkk., 2024). Jika bulan data BPS dipilih,
+ET0 memakai nilai bulan itu x jumlah hari bulan itu; pada slider manual memakai rata-rata 2,52 mm/hari x 30 hari. Stres kering = 1 - hujan/kebutuhan air;
 stres basah naik dari 180 mm hingga penuh pada 450 mm/bulan. Semua angka ada di `graphics/growth.py`
 (`ASUMSI` dan `FASE`) dan dijelaskan di [catatan validasi](docs/validasi_parameter.md).
 Di halaman web, slider curah hujan mode manual dibatasi 0-500 mm; nilai data BPS boleh lebih dari itu.

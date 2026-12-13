@@ -3,10 +3,26 @@ from .util import clamp
 MAX_HUJAN = 5000.0
 
 ASUMSI = {
-    "eto_mm_hari": 4.0,
+    "eto_mm_hari": 2.52,
     "hari_bulan": 30,
     "ambang_hujan_basah": 180.0,
     "batas_hujan_basah": 450.0,
+}
+
+# ET0 FAO Penman-Monteith rata-rata harian tiap bulan, AWS Sumbersari Jember,
+# Juli 2022 - Juni 2023 (Fitriani dkk., 2024, JRPB 12(2):177-192, Tabel 3).
+# Rata-rata 12 bulan 2,52 mm/hari dipakai pada mode slider (tanpa bulan).
+ETO_BULANAN = {
+    "Januari": 2.55, "Februari": 2.28, "Maret": 2.69, "April": 2.40,
+    "Mei": 2.50, "Juni": 2.37, "Juli": 2.34, "Agustus": 2.81,
+    "September": 2.89, "Oktober": 2.47, "November": 2.32, "Desember": 2.62,
+}
+
+# Jumlah hari tiap bulan; data BPS tahun 2023 dan 2025 bukan tahun kabisat.
+HARI_BULAN = {
+    "Januari": 31, "Februari": 28, "Maret": 31, "April": 30,
+    "Mei": 31, "Juni": 30, "Juli": 31, "Agustus": 31,
+    "September": 30, "Oktober": 31, "November": 30, "Desember": 31,
 }
 
 FASE = [
@@ -82,10 +98,16 @@ def tentukan_kategori(vigor):
         return "Sedang"
     return "Rendah"
 
-def buat_catatan(data_fase, kebutuhan_air, stres_kering, stres_basah):
+def et0_bulan(bulan=None):
+
+    if bulan in ETO_BULANAN:
+        return ETO_BULANAN[bulan], HARI_BULAN[bulan], f"ET0 {bulan}"
+    return ASUMSI["eto_mm_hari"], ASUMSI["hari_bulan"], "ET0 rata-rata"
+
+def buat_catatan(data_fase, kebutuhan_air, stres_kering, stres_basah, eto_hari, hari, label):
     catatan = [
-        f"Kc FAO {data_fase['kc']:.2f}; ETc skenario {kebutuhan_air:.0f} mm per 30 hari "
-        f"(ET0 asumsi {ASUMSI['eto_mm_hari']:.1f} mm/hari)."
+        f"Kc FAO {data_fase['kc']:.2f}; ETc {kebutuhan_air:.0f} mm per {hari} hari "
+        f"({label} Jember {eto_hari:.2f} mm/hari)."
     ]
     if stres_kering > 0:
         catatan.append("Hujan kurang dari kebutuhan air skenario; bukan pengukuran stres aktual.")
@@ -96,13 +118,14 @@ def buat_catatan(data_fase, kebutuhan_air, stres_kering, stres_basah):
 
     return catatan
 
-def hitung_kondisi(fase, hujan):
+def hitung_kondisi(fase, hujan, bulan=None):
 
     nomor_fase = int(clamp(fase, 0, len(FASE) - 1))
     data_fase = FASE[nomor_fase]
     hujan = clamp(float(hujan), 0, MAX_HUJAN)
 
-    et0_sebulan = ASUMSI["eto_mm_hari"] * ASUMSI["hari_bulan"]
+    eto_hari, hari, label = et0_bulan(bulan)
+    et0_sebulan = round(eto_hari * hari, 2)
     kebutuhan_air = data_fase["kc"] * et0_sebulan
 
     faktor_air = clamp(hujan / kebutuhan_air, 0.0, 1.0)
@@ -123,6 +146,9 @@ def hitung_kondisi(fase, hujan):
         "ciri": data_fase["ciri"],
         "faktor_air": round(faktor_air, 3),
         "kc": data_fase["kc"],
+        "bulan": bulan if bulan in ETO_BULANAN else None,
+        "eto_mm_hari": eto_hari,
+        "hari_bulan": hari,
         "eto_skenario_mm": et0_sebulan,
         "etc_skenario_mm": round(kebutuhan_air, 2),
         "model_air": "fao_kc_skenario_bulanan",
@@ -135,5 +161,5 @@ def hitung_kondisi(fase, hujan):
         "mutu": kategori,
         "kategori_simulasi": kategori,
         "wilt": round(kelayuan, 3),
-        "catatan": buat_catatan(data_fase, kebutuhan_air, stres_kering, stres_basah),
+        "catatan": buat_catatan(data_fase, kebutuhan_air, stres_kering, stres_basah, eto_hari, hari, label),
     }
