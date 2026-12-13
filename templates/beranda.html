@@ -57,8 +57,8 @@
       <article class="kartu muncul" data-anim="kiri">
         <div class="ikon">🌱</div>
         <h3>Apa itu tembakau?</h3>
-        <p>Tembakau (<i>Nicotiana tabacum</i> L.) adalah tanaman semusim yang dipanen daunnya. Tanaman ini melewati beberapa fase pertumbuhan, dan kebutuhan airnya berbeda pada setiap fase.</p>
-        <p class="kutip">Sumber: Brouwer &amp; Heibloem (1986)</p>
+        <p>Tembakau (<i>Nicotiana tabacum</i> L.) dipanen daunnya dengan cara dipetik bertahap. Kebutuhan air tanaman berbeda pada setiap tahap pertumbuhan.</p>
+        <p class="kutip">Sumber: Sholeh (2008); Brouwer &amp; Heibloem (1986)</p>
       </article>
       <article class="kartu muncul" data-anim="naik">
         <div class="ikon">🌾</div>
@@ -75,16 +75,16 @@
       <article class="kartu muncul" data-anim="naik">
         <div class="ikon">🍃</div>
         <h3>Ciri daun Na-Oogst</h3>
-        <p>Pengamatan di Kelurahan Antirogo, Jember, mencatat 24–40 helai daun per tanaman, dengan panjang daun 20–60 cm dan lebar 20–40 cm. Daun bagian tengah relatif paling besar.</p>
+        <p>Pengamatan di Kelurahan Antirogo, Jember, mencatat 24–40 helai daun per tanaman, dengan panjang daun 20–60 cm dan lebar 20–40 cm. Tanaman yang tumbuh normal memiliki sekitar 35–40 daun, sedangkan tanaman yang tumbuh kurang baik hanya sekitar 24 daun. Daun bagian tengah relatif paling besar.</p>
         <p class="kutip">Sumber: Wulandari dkk. (2025)</p>
       </article>
     </div>
 
     <div class="angka-grid">
-      <div class="angka muncul" data-anim="zoom"><b data-hitung="5">5</b><span>fase pertumbuhan</span></div>
+      <div class="angka muncul" data-anim="zoom"><b data-hitung="4">4</b><span>fase pertumbuhan</span></div>
       <div class="angka muncul" data-anim="zoom"><b data-hitung="31">31</b><span>kecamatan di Jember</span></div>
       <div class="angka muncul" data-anim="zoom"><b data-hitung="744">744</b><span>data hujan bulanan</span></div>
-      <div class="angka muncul" data-anim="zoom"><b data-hitung="24">24</b><span>daun pada fase dewasa model</span></div>
+      <div class="angka muncul" data-anim="zoom"><b data-hitung="36">36</b><span>daun pada fase dewasa model</span></div>
     </div>
   </div>
 </section>
@@ -107,7 +107,7 @@
       </li>
       {% endfor %}
     </ol>
-    <p class="catatan muncul">Umur bibit sekitar 40 hari (5 helai daun, tinggi 10–15 cm), penyiraman harian sampai 30 hari setelah tanam (HST), dan petik daun mulai 47 HST sampai 70 HST mengacu pada paket budi daya tembakau cerutu Besuki dari Balittas (Sholeh, 2008). Panen Na-Oogst di Antirogo, Jember, selesai sekitar 66 HST (Nurindah dkk., 2009). Jumlah daun naik dari 5 helai pada bibit menjadi 24 helai pada tanaman dewasa (Wulandari dkk., 2025). Nilai Kc mengikuti tahap pertumbuhan FAO untuk tembakau (Brouwer &amp; Heibloem, 1986). Fase pembungaan tidak dimodelkan karena belum ada sumber umur berbunga untuk Na-Oogst.</p>
+    <p class="catatan muncul">Umur bibit sekitar 40 hari (5 helai daun, tinggi 10–15 cm), penyiraman harian sampai 30 hari setelah tanam (HST), dan petik daun mulai 47 HST sampai 70 HST mengacu pada paket budi daya tembakau cerutu Besuki dari Balittas (Sholeh, 2008). Panen Na-Oogst di Antirogo, Jember, selesai sekitar 66 HST (Nurindah dkk., 2009). Jumlah daun naik dari 5 helai pada bibit menjadi 36 helai pada tanaman dewasa, sesuai kisaran 35–40 daun untuk pertumbuhan normal (Wulandari dkk., 2025); jumlah daun di antaranya dihitung dengan interpolasi linear. Nilai Kc mengikuti tahap pertumbuhan FAO untuk tembakau (Brouwer &amp; Heibloem, 1986). Fase pembungaan tidak dimodelkan karena belum ada sumber umur berbunga untuk Na-Oogst, dan pemetikan daun belum digambarkan.</p>
   </div>
 </section>
 
@@ -138,7 +138,7 @@
         </tbody>
       </table>
     </div>
-    <p class="kutip muncul">Sumber: Kc tembakau dari Brouwer &amp; Heibloem (1986), FAO. ET0 {{ asumsi.eto_mm_hari|int }} mm/hari merupakan asumsi model.</p>
+    <p class="kutip muncul">Sumber: Kc tembakau dari Brouwer &amp; Heibloem (1986), FAO. ET0 {{ asumsi.eto_mm_hari|int }} mm/hari dipilih dari kisaran ET0 daerah tropis lembap 3–5 mm/hari (Allen dkk., 1998), tetapi tetap asumsi karena bukan ET0 terukur di Jember.</p>
 
     <h3 class="judul-tabel muncul">Tabel 2. Curah hujan dan tingkat stres (contoh fase Vegetatif, ETc {{ contoh[0].etc_skenario_mm|round|int }} mm)</h3>
     <div class="tabel-wrap muncul">
@@ -161,14 +161,14 @@
         </tbody>
       </table>
     </div>
-    <p class="kutip muncul">Nilai dihitung langsung oleh model aplikasi (graphics/growth.py). Ambang basah {{ asumsi.ambang_hujan_basah|int }}–{{ asumsi.batas_hujan_basah|int }} mm adalah asumsi simulasi yang belum dikalibrasi dengan pengamatan lapangan.</p>
+    <p class="kutip muncul">Nilai dihitung langsung oleh model aplikasi (graphics/growth.py). Ambang awal stres basah {{ asumsi.ambang_hujan_basah|int }} mm mengacu pada curah hujan bagi tembakau sekitar 175 mm per bulan (Wahyudi dkk., 2024), dan batas {{ asumsi.batas_hujan_basah|int }} mm berada pada kategori hujan bulanan tinggi BMKG, yaitu 300–500 mm (Badan Meteorologi, Klimatologi, dan Geofisika, n.d.). Kedua ambang tetap asumsi simulasi yang belum dikalibrasi dengan pengamatan lapangan.</p>
 
     <h3 class="judul-tabel muncul">Tabel 3. Pengaruh air pada tembakau menurut literatur</h3>
     <div class="tabel-wrap muncul">
       <table>
         <thead><tr><th>Temuan</th><th>Sumber</th></tr></thead>
         <tbody>
-          <tr class="baris" style="--urut:0"><td>Kebutuhan air tanaman berbeda menurut fase pertumbuhan dan kondisi iklim; Kc tembakau 0,35 (awal) sampai 1,10 (pertengahan).</td><td>Brouwer &amp; Heibloem (1986)</td></tr>
+          <tr class="baris" style="--urut:0"><td>Kebutuhan air tanaman berbeda menurut tahap pertumbuhan dan kondisi iklim; Kc tembakau 0,35 (awal), 0,75 (perkembangan), 1,10 (pertengahan), dan 0,90 (akhir). Model memakai 0,35, 0,75, dan 0,90 karena fase pembungaan tidak dimodelkan.</td><td>Brouwer &amp; Heibloem (1986)</td></tr>
           <tr class="baris" style="--urut:1"><td>Cekaman air memengaruhi karakter fisiologis tembakau seperti fotosintesis, dan berkaitan dengan hasil serta kadar nikotin rajangan kering.</td><td>Djumali &amp; Mulyaningsih (2013)</td></tr>
           <tr class="baris" style="--urut:2"><td>Respons tinggi tanaman, luas daun, dan fisiologi terhadap kekeringan berbeda antar genotipe tembakau.</td><td>Shi dkk. (2025)</td></tr>
           <tr class="baris" style="--urut:3"><td>Genangan air menurunkan pertumbuhan tinggi tanaman dan memicu penutupan stomata; tingkat toleransi berbeda antar varietas.</td><td>Nurhidayati dkk. (2017)</td></tr>
@@ -204,6 +204,8 @@
     <h2 class="muncul">Data dan Sumber</h2>
     <p class="pengantar muncul">Curah hujan diambil dari tabel BPS Kabupaten Jember tahun 2023 dan 2025, lalu dirata-rata per kecamatan untuk setiap bulan.</p>
     <ol class="pustaka">
+      <li class="muncul">Allen, R. G., Pereira, L. S., Raes, D., &amp; Smith, M. (1998). <i>Crop evapotranspiration: Guidelines for computing crop water requirements</i> (FAO Irrigation and Drainage Paper No. 56). Food and Agriculture Organization of the United Nations. <a href="https://www.fao.org/4/X0490E/x0490e00.htm" target="_blank" rel="noopener">fao.org</a></li>
+      <li class="muncul">Badan Meteorologi, Klimatologi, dan Geofisika. (n.d.). <i>Prediksi curah hujan kumulatif bulanan deterministik</i>. Diakses 12 Desember 2026, dari <a href="https://www.bmkg.go.id/iklim/prediksi-hujan-bulanan/curah-hujan-deterministik/3" target="_blank" rel="noopener">bmkg.go.id</a></li>
       <li class="muncul">Badan Pusat Statistik Kabupaten Jember. (2025). <i>Banyaknya curah hujan menurut kecamatan, stasiun pengukur, dan bulan, 2023</i>. <a href="https://jemberkab.bps.go.id/id/statistics-table/1/MzU5IzE%3D/banyaknya-curah-hujan--mm2--menurut-kecamatan--stasiun-pengukur--dan-bulan--2023.html" target="_blank" rel="noopener">jemberkab.bps.go.id</a></li>
       <li class="muncul">Badan Pusat Statistik Kabupaten Jember. (2026a). <i>Kabupaten Jember dalam angka 2026</i>. <a href="https://jemberkab.bps.go.id/id/publication/2026/02/27/ee0daca30aa9deb428b9367f/kabupaten-jember-dalam-angka-2026.html" target="_blank" rel="noopener">jemberkab.bps.go.id</a></li>
       <li class="muncul">Badan Pusat Statistik Kabupaten Jember. (2026b). <i>Banyaknya curah hujan menurut kecamatan, stasiun pengukur, dan bulan, 2025</i>. <a href="https://jemberkab.bps.go.id/id/statistics-table/1/MzYxIzE%3D/banyaknya-curah-hujan-mm2-menurut-kecamatan-stasiun-pengukur-dan-bulan-2025.html" target="_blank" rel="noopener">jemberkab.bps.go.id</a></li>
@@ -219,6 +221,7 @@
       <li class="muncul">Setyoningrum, F. I., Supriyadi, &amp; Harlianingtyas, I. (2021). Pengaruh curah hujan dan hari hujan terhadap produksi tembakau Na-Oogst di Kabupaten Jember. <i>Agropross, 5</i>, 25–33. <a href="https://proceedings.polije.ac.id/index.php/agropross/article/view/v5-2021-c" target="_blank" rel="noopener">proceedings.polije.ac.id</a></li>
       <li class="muncul">Shi, S.-H., Qiu, C.-W., Holford, P., Wang, F., Yu, S., &amp; Wu, F. (2025). Genotypic differences in morphological, physiological and agronomic traits in response to drought in tobacco genotypes. <i>Plant Growth Regulation, 105</i>, 1043–1056. <a href="https://doi.org/10.1007/s10725-025-01318-2" target="_blank" rel="noopener">doi.org</a></li>
       <li class="muncul">Sholeh, M. (2008). <i>Paket teknologi budi daya tembakau cerutu besuki di Jember Selatan</i> (hlm. 108–113). Balai Penelitian Tanaman Tembakau dan Serat. <a href="https://repository.pertanian.go.id/handle/123456789/15688" target="_blank" rel="noopener">repository.pertanian.go.id</a></li>
+      <li class="muncul">Wahyudi, M. E., Afivah, L. L., Rahmadai, N. F., Sari, D. R. M., Iswardani, F. A., Sudarti, &amp; Mahmudi, K. (2024). Analisis pengaruh cuaca terhadap kualitas berbagai jenis tembakau. <i>Jurnal Ilmiah Wahana Pendidikan, 10</i>(11), 448–453. <a href="https://doi.org/10.5281/zenodo.12742154" target="_blank" rel="noopener">doi.org</a></li>
       <li class="muncul">Wulandari, A., Rakhmawati Afrida, I., &amp; Nanda Prafitasari, A. (2025). Identifikasi morfologi tembakau Na-Oogst pada petani tembakau di Kelurahan Antirogo Jember. <i>National Multidisciplinary Sciences, 3</i>(3), 543–549. <a href="https://proceeding.unmuhjember.ac.id/index.php/nms/article/view/724" target="_blank" rel="noopener">proceeding.unmuhjember.ac.id</a></li>
     </ol>
   </div>
@@ -227,7 +230,7 @@
 <section class="ajakan" id="mulai">
   <div class="wadah">
     <h2 class="muncul" data-anim="zoom">Siap melihat tembakau tumbuh?</h2>
-    <p class="muncul">Pilih fase dan curah hujan, lalu lihat bagaimana daun tembakau berubah.</p>
+    <p class="muncul">Atur umur tanaman dan curah hujan, lalu lihat bagaimana daun tembakau berubah.</p>
     <a class="tombol tombol-utama tombol-besar muncul" data-anim="zoom" href="{{ url_for('simulasi') }}">Lakukan Simulasi &rarr;</a>
   </div>
 </section>

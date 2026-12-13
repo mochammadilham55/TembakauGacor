@@ -14,8 +14,8 @@ Windows: `pip install pycairo` biasanya sudah membawa cairo (wheel). Jika gagal,
 ## Fase
 1 Persemaian (0-40 hari sejak sebar), 2 Pindah tanam (0-30 HST), 3 Vegetatif (30-47 HST), 4 Panen daun (47-70 HST).
 Batas fase mengikuti paket budi daya tembakau cerutu Besuki dari Balittas (Sholeh, 2008) dan pengamatan Na-Oogst
-di Antirogo, Jember (Nurindah dkk., 2009). Jumlah daun 5 (bibit) sampai 24 (dewasa) dari Sholeh (2008) dan
-Wulandari dkk. (2025). Fase pembungaan tidak dimodelkan. Rincian ada di `graphics/growth.py` (`FASE`).
+di Antirogo, Jember (Nurindah dkk., 2009). Jumlah daun 5 (bibit) sampai 36 (dewasa, kisaran 35-40 daun untuk pertumbuhan
+normal) dari Sholeh (2008) dan Wulandari dkk. (2025). Fase pembungaan tidak dimodelkan. Rincian ada di `graphics/growth.py` (`FASE`).
 
 ## Teknik Grafika Komputer
 | Teknik | Lokasi |
@@ -66,4 +66,4 @@ static/img/ data/ (data/bps = tabel asli BPS)
 ```
 
 ## Penyempurnaan ilmiah
-Visualisasi terinspirasi Besuki Na-Oogst, bukan model agronomi tervalidasi. Jumlah daun dewasa 24 adalah pilihan representasi awal; jumlah fase lain dan proporsi visual masih asumsi. Lihat [catatan validasi](docs/validasi_parameter.md). Jalankan `python -m unittest discover -s tests` untuk pengujian. Debug lokal opsional dengan FLASK_DEBUG=1.
+Visualisasi terinspirasi Besuki Na-Oogst, bukan model agronomi tervalidasi. Umur fase dan jumlah daun mengikuti sumber di atas; proporsi visual (tinggi dan panjang daun dalam piksel) masih asumsi. Lihat [catatan validasi](docs/validasi_parameter.md). Jalankan `python -m unittest discover -s tests` untuk pengujian. Debug lokal opsional dengan FLASK_DEBUG=1.

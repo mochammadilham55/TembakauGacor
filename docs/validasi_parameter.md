@@ -4,7 +4,7 @@ Data BPS adalah curah hujan bulanan, bukan kelembapan tanah atau evapotranspiras
 
 ET0 skenario = 4 mm/hari x 30 hari = 120 mm. Ini asumsi, bukan ET0 terukur Jember. ETc = Kc x ET0. Kebutuhan skenario masing-masing 42, 42, 90, 108 mm per 30 hari. Seluruh hujan diasumsikan tersedia sebagai pendekatan kasar; irigasi, limpasan, simpanan tanah, distribusi hujan dan drainase tidak dihitung. Faktor air = clamp(hujan/ETc, 0, 1); stres kering visual = 1 - faktor air.
 
-Stres basah visual = clamp((hujan - 180)/(450 - 180), 0, 1). Kedua ambang masih heuristik dan tidak boleh diartikan sebagai ambang genangan ilmiah. Vigor visual = 1 - max(stres kering, stres basah). Indeks, kategori, warna, kelayuan dan ukuran piksel masih parameter visual, bukan hasil kalibrasi. Umur fase dan jumlah daun mengikuti sumber pada bagian Referensi; jumlah daun di antara 5 dan 24 helai diinterpolasi linear. Ky FAO total musim 0,9 dicatat sebagai referensi, tidak digunakan untuk menghitung stres bulanan karena Ky menghubungkan defisit ET dengan hasil panen, bukan stres fisiologis. Penelitian Jember 2021 mendukung hubungan hujan dan produksi, tidak memberikan koefisien stres tanaman.
+Stres basah visual = clamp((hujan - 180)/(450 - 180), 0, 1). Kedua ambang masih heuristik dan tidak boleh diartikan sebagai ambang genangan ilmiah. Vigor visual = 1 - max(stres kering, stres basah). Indeks, kategori, warna, kelayuan dan ukuran piksel masih parameter visual, bukan hasil kalibrasi. Umur fase dan jumlah daun mengikuti sumber pada bagian Referensi; jumlah daun dewasa 36 helai berada pada kisaran 35-40 daun untuk pertumbuhan normal menurut Wulandari dkk. (2025), dan jumlah daun di antara 5 dan 36 helai diinterpolasi linear. Ky FAO total musim 0,9 dicatat sebagai referensi, tidak digunakan untuk menghitung stres bulanan karena Ky menghubungkan defisit ET dengan hasil panen, bukan stres fisiologis. Penelitian Jember 2021 mendukung hubungan hujan dan produksi, tidak memberikan koefisien stres tanaman.
 
 ## Referensi
 - FAO Crop Water Needs, tabel 8: https://www.fao.org/4/s2022e/s2022e07.htm
@@ -18,6 +18,6 @@ Stres basah visual = clamp((hujan - 180)/(450 - 180), 0, 1). Kedua ambang masih 
 - Brouwer & Heibloem: "it is always best to obtain these data locally" (lama tumbuh), https://www.fao.org/4/s2022e/s2022e07.htm
 - Genangan menurunkan tinggi tanaman (kualitatif, tanpa ambang mm): Nurhidayati dkk. (2017), Bioscience Research 14(3):575, 580
 
-Belum ada jurnal terverifikasi untuk ET0 4 mm/hari, ambang 180/450 mm/bulan, dan hujan efektif; ketiganya tetap asumsi model.
+ET0 4 mm/hari berada dalam kisaran ET0 daerah tropis lembap 3-5 mm/hari (Allen dkk., 1998, FAO-56, https://www.fao.org/4/X0490E/x0490e00.htm). Ambang 180 mm/bulan dekat dengan curah hujan bagi tembakau sekitar 175 mm/bulan (Wahyudi dkk., 2024, https://doi.org/10.5281/zenodo.12742154), dan 450 mm/bulan berada pada kategori hujan bulanan tinggi BMKG (300-500 mm). Ketiganya beserta hujan efektif tetap asumsi model karena belum ada nilai terukur khusus Jember.
 
 Validasi berikutnya memerlukan ET0 lokal, hujan efektif, data tanah dan pengamatan tanaman independen. Referensi kandidat morfologi dan kekeringan belum digunakan sebagai dasar angka.
