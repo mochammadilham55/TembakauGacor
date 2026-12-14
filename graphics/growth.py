@@ -9,16 +9,14 @@ ASUMSI = {
     "batas_hujan_basah": 450.0,
 }
 
-# ET0 FAO Penman-Monteith rata-rata harian tiap bulan, AWS Sumbersari Jember,
-# Juli 2022 - Juni 2023 (Fitriani dkk., 2024, JRPB 12(2):177-192, Tabel 3).
-# Rata-rata 12 bulan 2,52 mm/hari dipakai pada mode slider (tanpa bulan).
+
 ETO_BULANAN = {
     "Januari": 2.55, "Februari": 2.28, "Maret": 2.69, "April": 2.40,
     "Mei": 2.50, "Juni": 2.37, "Juli": 2.34, "Agustus": 2.81,
     "September": 2.89, "Oktober": 2.47, "November": 2.32, "Desember": 2.62,
 }
 
-# Jumlah hari tiap bulan; data BPS tahun 2023 dan 2025 bukan tahun kabisat.
+
 HARI_BULAN = {
     "Januari": 31, "Februari": 28, "Maret": 31, "April": 30,
     "Mei": 31, "Juni": 30, "Juli": 31, "Agustus": 31,
@@ -53,7 +51,7 @@ FASE = [
     {
         "nama": "Panen daun",
         "hari": "47–70 hari setelah tanam",
-        "ciri": "Daun dipetik bertahap setiap 2 hari, sekitar 10 kali petik (pemetikan belum digambarkan)",
+        "ciri": "Daun dipetik bertahap setiap 2 hari, sekitar 10 kali petik",
         "jumlah_daun": 36, "tinggi_dasar": 262, "panjang_daun_maks": 110,
         "tebal": 7, "skala": 1.0, "akar": 1.0, "kc": 0.9,
         "umur": (87, 110),
@@ -66,6 +64,10 @@ UMUR_MAKS = FASE[-1]["umur"][1]
 
 KUNCI_TUMBUH = ("tinggi_dasar", "panjang_daun_maks", "tebal", "skala", "akar")
 
+JUMLAH_PETIK = 10
+DAUN_PER_PETIK = 3
+FASE_PANEN = len(FASE) - 1
+
 def lerp(a, b, t):
     return a + (b - a) * t
 
@@ -74,15 +76,20 @@ def fase_antara(fase, tumbuh):
     nomor = int(clamp(fase, 0, len(FASE) - 1))
     akhir = FASE[nomor]
     t = clamp(float(tumbuh), 0.0, 1.0)
-    if t >= 1:
-        return akhir
-    awal = FASE[nomor - 1] if nomor > 0 else KECAMBAH
-
     hasil = dict(akhir)
-    for kunci in KUNCI_TUMBUH:
-        hasil[kunci] = lerp(awal[kunci], akhir[kunci], t)
-    hasil["jumlah_daun"] = round(lerp(awal["jumlah_daun"], akhir["jumlah_daun"], t))
+    if t < 1:
+        awal = FASE[nomor - 1] if nomor > 0 else KECAMBAH
+        for kunci in KUNCI_TUMBUH:
+            hasil[kunci] = lerp(awal[kunci], akhir[kunci], t)
+        hasil["jumlah_daun"] = round(lerp(awal["jumlah_daun"], akhir["jumlah_daun"], t))
+    hasil["daun_dipetik"] = daun_dipetik(nomor, t)
     return hasil
+
+def daun_dipetik(fase, tumbuh):
+    if fase != FASE_PANEN:
+        return 0
+    petik = int(clamp(tumbuh, 0.0, 1.0) * JUMLAH_PETIK + 1e-9)
+    return min(FASE[FASE_PANEN]["jumlah_daun"], petik * DAUN_PER_PETIK)
 
 def fase_dari_umur(umur):
 

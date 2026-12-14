@@ -42,7 +42,7 @@ class TesApi(unittest.TestCase):
     def test_jumlah_daun_panel_sama_dengan_gambar(self):
         def hitung(node):
             return (node.name == "Daun") + sum(hitung(anak) for anak in node.children)
-        for umur in (0, 20, 55, 80, 87, 110):
+        for umur in (0, 20, 55, 80, 87, 100, 110):
             fase, tumbuh = fase_dari_umur(umur)
             kondisi = self.client.get("/api/info?hujan=150&umur=%d" % umur).json["kondisi"]
             lahan, _ = bangun_scene(fase, 150, 1, round(tumbuh, 2))

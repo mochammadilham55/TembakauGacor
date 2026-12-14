@@ -1,6 +1,6 @@
 import unittest
 
-from graphics.growth import ETO_BULANAN, FASE, HARI_BULAN, KECAMBAH, fase_antara, fase_dari_umur, hitung_kondisi
+from graphics.growth import ETO_BULANAN, FASE, HARI_BULAN, KECAMBAH, daun_dipetik, fase_antara, fase_dari_umur, hitung_kondisi
 from graphics.lsystem import ekspansi, ATURAN, string_tembakau
 
 KC_FASE = (0.35, 0.35, 0.75, 0.90)
@@ -78,7 +78,7 @@ class TesLSystem(unittest.TestCase):
 class TesAnimasiTumbuh(unittest.TestCase):
     def test_ujung_animasi_sama_dengan_fase(self):
         for nomor in range(1, len(FASE)):
-            self.assertEqual(fase_antara(nomor, 1), FASE[nomor])
+            self.assertEqual(fase_antara(nomor, 1), dict(FASE[nomor], daun_dipetik=daun_dipetik(nomor, 1)))
             self.assertEqual(fase_antara(nomor, 0)["tinggi_dasar"], FASE[nomor - 1]["tinggi_dasar"])
         self.assertEqual(fase_antara(0, 0)["jumlah_daun"], KECAMBAH["jumlah_daun"])
 
@@ -104,3 +104,21 @@ class TesUmurTanaman(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TesPemetikan(unittest.TestCase):
+    def test_hanya_fase_panen_yang_dipetik(self):
+        for nomor in range(len(FASE) - 1):
+            for t in range(11):
+                self.assertEqual(fase_antara(nomor, t / 10)["daun_dipetik"], 0)
+
+    def test_daun_dipetik_bertahap_dari_bawah(self):
+        dipetik = [fase_antara(3, t / 10)["daun_dipetik"] for t in range(11)]
+        self.assertEqual(dipetik, [3 * k for k in range(11)])
+        self.assertEqual(FASE[3]["jumlah_daun"] - dipetik[-1], 6)
+
+    def test_daun_tersisa_menurut_umur(self):
+        for umur, tersisa in ((87, 36), (100, 21), (110, 6)):
+            fase, tumbuh = fase_dari_umur(umur)
+            data_fase = fase_antara(fase, tumbuh)
+            self.assertEqual(data_fase["jumlah_daun"] - data_fase["daun_dipetik"], tersisa)

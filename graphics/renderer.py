@@ -22,7 +22,8 @@ def bangun_scene(fase, hujan, seed, tumbuh=1.0, bulan=None):
 
     kondisi = hitung_kondisi(fase, hujan, bulan)
     data_fase = fase_antara(kondisi["fase"], tumbuh)
-    kondisi["jumlah_daun"] = data_fase["jumlah_daun"]
+    kondisi["jumlah_daun"] = data_fase["jumlah_daun"] - data_fase["daun_dipetik"]
+    kondisi["daun_dipetik"] = data_fase["daun_dipetik"]
 
     lahan = Node("Lahan")
     lahan.add(Langit(hujan, seed))

@@ -93,6 +93,8 @@ def bangun_tanaman(kondisi, data_fase, seed):
     tumpukan = []
     sisi = 1
     ruas_ke = 0
+    dipetik = data_fase.get("daun_dipetik", 0)
+    daun_ke = 0
 
     for huruf in perintah:
         posisi = ruas_ke / max(1, jumlah_ruas - 1)
@@ -114,6 +116,9 @@ def bangun_tanaman(kondisi, data_fase, seed):
             node_sekarang = cabang
 
         elif huruf == "L":
+            daun_ke += 1
+            if daun_ke <= dipetik:
+                continue
             posisi_daun = (ruas_ke - 1) / max(1, jumlah_ruas - 1)
             panjang = data_fase["panjang_daun_maks"] \
                 * (.45 + .55 * math.sin(math.pi * min(1, .2 + .8 * posisi_daun) * .9)) \
