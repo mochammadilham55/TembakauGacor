@@ -1,70 +1,29 @@
-# TembakauGacor (Flask + Pycairo)
+# TembakauGacor
 
-Simulasi interaktif pertumbuhan daun tembakau berdasarkan curah hujan, dalam 4 fase.
-Backend Flask merender gambar dengan **Pycairo**; browser menampilkan gambar,
-slider curah hujan, pilihan data BPS (tahun, kecamatan, bulan), dan pilihan fase.
+Simulasi pertumbuhan tanaman tembakau berdasarkan curah hujan (Flask + Pycairo).
 
-## Menjalankan
-```bash
-pip install -r requirements.txt     # Linux: sudo apt install libcairo2-dev pkg-config python3-dev dulu
-python app.py                       # buka http://127.0.0.1:5000 (beranda), simulasi di /simulasi
-```
-Windows: `pip install pycairo` biasanya sudah membawa cairo (wheel). Jika gagal, pakai WSL/Conda.
+## Langkah pemasangan
 
-## Fase
-1 Persemaian (0-40 hari sejak sebar), 2 Pindah tanam (0-30 HST), 3 Vegetatif (30-47 HST), 4 Panen daun (47-70 HST).
-Batas fase mengikuti paket budi daya tembakau cerutu Besuki dari Balittas (Sholeh, 2008) dan pengamatan Na-Oogst
-di Antirogo, Jember (Nurindah dkk., 2009). Jumlah daun 5 (bibit) sampai 36 (dewasa, kisaran 35-40 daun untuk pertumbuhan
-normal) dari Sholeh (2008) dan Wulandari dkk. (2025). Fase pembungaan tidak dimodelkan. Rincian ada di `graphics/growth.py` (`FASE`).
+1. Pastikan Python 3.10 atau lebih baru sudah terpasang.
 
-## Teknik Grafika Komputer
-| Teknik | Lokasi |
-|---|---|
-| Hierarchical modeling / Scene graph | `graphics/scene.py` (`Node`); pohon Lahan > Langit, Tanah, Akar, Tanaman > Ruas > Cabang > Daun, Cuaca |
-| Procedural modeling | L-system `A -> F[+L]F[-L]A` (`graphics/lsystem.py`, `graphics/tanaman.py`); akar rekursif, awan, bukit, retakan tanah, hujan acak dengan seed (`graphics/lingkungan.py`) |
-| Transformasi 2D | `translate/rotate/scale` di `Node.render` |
-| Color blending / compositing | gradien, alpha kelembapan tanah, `OPERATOR_MULTIPLY` tint stres (`Cuaca`) |
-| Clipping dan masking | `ctx.clip` retakan tanah; `push_group` + `ctx.mask` untuk awan |
-| Pycairo | seluruh gambar: `ImageSurface`, `Context`, `LinearGradient`, `RadialGradient`, kurva Bezier |
+2. Unduh repositori, lalu masuk ke foldernya:
+   ```bash
+   git clone https://github.com/mochammadilham55/TembakauGacor.git
+   cd TembakauGacor
+   ```
+   Tanpa Git: buka halaman repositori, klik **Code > Download ZIP**, ekstrak, lalu buka folder hasil ekstrak di terminal.
 
-## Data
-Model hanya memakai **curah hujan bulanan (mm/bulan)**; variabel suhu sudah dihapus.
+3. Pasang library yang dibutuhkan:
+   ```bash
+   pip install -r requirements.txt
+   ```
+   Di Linux, pasang dulu `sudo apt install libcairo2-dev pkg-config python3-dev`.
 
-- `data/bps/bps_jember_curah_hujan_2023.csv`, `..._2025.csv`: tabel asli BPS Kabupaten Jember
-  "Banyaknya Curah Hujan Menurut Kecamatan, Stasiun Pengukur, dan Bulan" (jemberkab.bps.go.id, diakses 25-11-2026).
-  BPS menulis satuan "mm2"; yang dimaksud mm.
-- `data/iklim_jember.csv`: hasil `python tools/konversi_bps.py` (dibaca aplikasi). Kolom:
-  `tahun,wilayah,bulan,curah_hujan_mm,jumlah_stasiun,status_data,sumber`; 31 kecamatan x 12 bulan per tahun,
-  nilai = rata-rata stasiun di kecamatan itu. Stasiun Tamanan (tanpa angka, "KABUPATEN BONDOWOSO") dilewati;
-  baris stasiun dobel (Kencong 2025) dihitung sekali. Nilai asli tidak diubah.
-- Catatan mutu data: 2025 stasiun "Ajung" (Kec. Kalisat) Januari 1.207 mm sangat tinggi dibanding sekitarnya;
-  2023 beberapa stasiun berangka sama persis untuk Okt-Des (Puger, Grenden, Balung, dll.). Sebutkan di laporan.
-- Tambah tahun lain: unduh tabel BPS yang sama sebagai CSV ke `data/bps/bps_jember_curah_hujan_<tahun>.csv`,
-  lalu jalankan ulang `python tools/konversi_bps.py`.
-- `data/iklim_contoh.csv`: data SINTETIS lama, tidak lagi dipakai aplikasi.
+4. Jalankan aplikasi:
+   ```bash
+   python app.py
+   ```
 
-## Asumsi model (bukan data resmi)
-Kebutuhan air tiap fase = Kc FAO x ET0 Jember (Fitriani dkk., 2024). Jika bulan data BPS dipilih,
-ET0 memakai nilai bulan itu x jumlah hari bulan itu; pada slider manual memakai rata-rata 2,52 mm/hari x 30 hari. Stres kering = 1 - hujan/kebutuhan air;
-stres basah naik dari 180 mm hingga penuh pada 450 mm/bulan. Semua angka ada di `graphics/growth.py`
-(`ASUMSI` dan `FASE`) dan dijelaskan di [catatan validasi](docs/validasi_parameter.md).
-Di halaman web, slider curah hujan mode manual dibatasi 0-500 mm; nilai data BPS boleh lebih dari itu.
+5. Buka http://127.0.0.1:5000 di browser. Halaman simulasi ada di http://127.0.0.1:5000/simulasi.
 
-## Struktur
-```
-app.py                  server Flask (/, /render.png, /api/info, /api/fase, /api/data)
-graphics/growth.py      model air: curah hujan -> stres, vigor, indeks kondisi
-graphics/lsystem.py     aturan L-system (bentuk batang dan daun)
-graphics/scene.py       kelas Node untuk scene graph (transformasi induk -> anak)
-graphics/tanaman.py     ruas batang, daun, bunga; merakit tanaman dari string L-system
-graphics/lingkungan.py  langit, tanah, akar, cuaca
-graphics/renderer.py    menyusun adegan dan menggambarnya menjadi PNG dengan Pycairo
-graphics/util.py        fungsi bantu (clamp, campur warna)
-tools/           konversi_bps.py (tabel BPS -> data/iklim_jember.csv)
-templates/beranda.html, static/beranda.* = halaman beranda (dashboard)
-templates/simulasi.html, static/app.js, static/style.css = halaman simulasi
-static/img/ data/ (data/bps = tabel asli BPS)
-```
-
-## Penyempurnaan ilmiah
-Visualisasi terinspirasi Besuki Na-Oogst, bukan model agronomi tervalidasi. Umur fase dan jumlah daun mengikuti sumber di atas; proporsi visual (tinggi dan panjang daun dalam piksel) masih asumsi. Lihat [catatan validasi](docs/validasi_parameter.md). Jalankan `python -m unittest discover -s tests` untuk pengujian. Debug lokal opsional dengan FLASK_DEBUG=1.
+Untuk menghentikan aplikasi, tekan `Ctrl+C` di terminal.
